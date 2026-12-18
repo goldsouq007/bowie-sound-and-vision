@@ -41,23 +41,23 @@ export function Header() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-20 items-center justify-between">
           <button onClick={() => go('/')} className="flex items-center gap-3 group">
-            <Disc3 className="h-6 w-6 text-amber-500 transition-transform duration-700 group-hover:rotate-180" strokeWidth={1.5} />
-            <span className="font-display text-lg tracking-[0.18em] uppercase text-stone-100">
-              Sound <span className="text-amber-500">&amp;</span> Vision
+            <Disc3 className="h-7 w-7 text-amber-400 transition-transform duration-700 group-hover:rotate-180" strokeWidth={1.5} />
+            <span className="font-display text-xl tracking-[0.18em] uppercase text-white">
+              Sound <span className="text-amber-400">&amp;</span> Vision
             </span>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-0.5">
             {links.map((l) => (
               <button
                 key={l.to}
                 onClick={() => go(l.to)}
-                className={`px-3 py-2 text-[13px] tracking-wide transition-colors rounded-full ${
+                className={`px-3.5 py-2.5 text-sm font-medium tracking-wide transition-colors rounded-full ${
                   path === l.to
-                    ? 'text-amber-400 bg-amber-500/10'
-                    : 'text-stone-400 hover:text-stone-100 hover:bg-white/5'
+                    ? 'text-amber-300 bg-amber-500/15'
+                    : 'text-stone-300 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {l.label}
@@ -66,11 +66,11 @@ export function Header() {
           </nav>
 
           <button
-            className="lg:hidden p-2 text-stone-300"
+            className="lg:hidden p-2.5 text-white"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
-            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
           </button>
         </div>
       </div>
@@ -81,8 +81,8 @@ export function Header() {
             <button
               key={l.to}
               onClick={() => go(l.to)}
-              className={`block w-full text-left px-3 py-3 text-sm tracking-wide border-b border-white/5 transition-colors ${
-                path === l.to ? 'text-amber-400' : 'text-stone-300'
+              className={`block w-full text-left px-3 py-3.5 text-base font-medium tracking-wide border-b border-white/5 transition-colors ${
+                path === l.to ? 'text-amber-300' : 'text-stone-200'
               }`}
             >
               {l.label}

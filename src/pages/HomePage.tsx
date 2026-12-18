@@ -1,60 +1,150 @@
-import { useState } from 'react';
-import { ArrowRight, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { useRouter } from '@/components/Router';
-import { eras } from '@/data/eras';
+import { HeroArtwork } from '@/components/HeroArtwork';
+import { eraShowcase, type EraShowcase } from '@/data/eraShowcase';
 
-const stats = [
-  { value: '26', label: 'Studio albums' },
-  { value: '11', label: 'Major tours' },
-  { value: '140m+', label: 'Records sold' },
-  { value: '69', label: 'Years of ideas' },
-];
+function EraMotif({ motif, color }: { motif: EraShowcase['motif']; color: string }) {
+  switch (motif) {
+    case 'bolt':
+      return (
+        <svg viewBox="0 0 48 48" className="h-8 w-8">
+          <path d="M27 4 L14 27 L23 27 L18 44 L36 19 L26 19 Z" fill={color} />
+        </svg>
+      );
+    case 'circle':
+      return (
+        <svg viewBox="0 0 48 48" className="h-8 w-8">
+          <circle cx="24" cy="20" r="12" fill="none" stroke={color} strokeWidth="2.5" />
+          <circle cx="24" cy="38" r="2.5" fill={color} />
+        </svg>
+      );
+    case 'bars':
+      return (
+        <svg viewBox="0 0 48 48" className="h-8 w-8">
+          <rect x="6" y="14" width="36" height="3" fill={color} />
+          <rect x="10" y="23" width="28" height="3" fill={color} opacity="0.7" />
+          <rect x="14" y="32" width="20" height="3" fill={color} opacity="0.45" />
+        </svg>
+      );
+    case 'wall':
+      return (
+        <svg viewBox="0 0 48 48" className="h-8 w-8">
+          <rect x="6" y="16" width="36" height="18" fill="none" stroke={color} strokeWidth="2" />
+          <line x1="6" y1="25" x2="42" y2="25" stroke={color} strokeWidth="1.5" />
+          <line x1="20" y1="16" x2="20" y2="25" stroke={color} strokeWidth="1.5" />
+          <line x1="30" y1="25" x2="30" y2="34" stroke={color} strokeWidth="1.5" />
+        </svg>
+      );
+    case 'neon':
+      return (
+        <svg viewBox="0 0 48 48" className="h-8 w-8">
+          <path d="M8 36 Q 24 20 40 32" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M12 40 Q 26 27 38 36" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+        </svg>
+      );
+    case 'star':
+      return (
+        <svg viewBox="0 0 48 48" className="h-8 w-8">
+          {[0, 60, 120].map((r) => (
+            <path key={r} d="M24 8 L27 22 L24 24 L21 22 Z" fill={color} transform={`rotate(${r} 24 24)`} />
+          ))}
+          <circle cx="24" cy="24" r="2.5" fill="none" stroke={color} strokeWidth="1.5" />
+        </svg>
+      );
+  }
+}
 
-const featured = [
-  { to: '/timeline', kicker: '1947–2016', title: 'The Career Timeline', desc: 'Forty years of reinvention, year by year.' },
-  { to: '/eras', kicker: 'Nine worlds', title: 'Eras & Personas', desc: 'Every identity had its own sound, wardrobe and rules.' },
-  { to: '/quiz', kicker: 'Prove it', title: 'Take the Quiz', desc: 'Fifteen questions from Brixton to Blackstar.' },
-];
+function EraGalleryCard({ era, index }: { era: EraShowcase; index: number }) {
+  const { navigate } = useRouter();
+  return (
+    <button
+      onClick={() => navigate(era.href)}
+      className="group relative overflow-hidden rounded-2xl text-left border transition-all duration-500 hover:-translate-y-1.5 h-full w-full"
+      style={{
+        background: era.bg,
+        borderColor: 'rgba(255,255,255,0.1)',
+        animationDelay: `${index * 60}ms`,
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.borderColor = era.accent;
+        e.currentTarget.style.boxShadow = `0 18px 50px -18px ${era.accent}55`;
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)';
+        e.currentTarget.style.boxShadow = 'none';
+      }}
+    >
+      {/* Era motif, oversized and ghosted in the corner */}
+      <div className="absolute -right-5 -bottom-6 opacity-[0.13] group-hover:opacity-25 transition-opacity duration-500 scale-[2.2]">
+        <EraMotif motif={era.motif} color={era.accent} />
+      </div>
+
+      <div className="relative p-6 flex flex-col h-full min-h-[220px]">
+        <p className="font-mono text-[11px] tracking-[0.25em]" style={{ color: era.accent }}>
+          {era.years}
+        </p>
+        <h3 className="display-title text-2xl mt-3 leading-tight" style={{ color: era.text }}>
+          {era.name}
+        </h3>
+        <p className="mt-1 text-xs uppercase tracking-[0.18em]" style={{ color: era.accent, opacity: 0.85 }}>
+          {era.persona}
+        </p>
+        <p className="mt-4 text-sm leading-relaxed" style={{ color: era.text, opacity: 0.75 }}>
+          {era.tagline}
+        </p>
+        <span
+          className="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-mono tracking-widest uppercase"
+          style={{ color: era.accent }}
+        >
+          Enter the era
+          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+        </span>
+      </div>
+    </button>
+  );
+}
 
 export function HomePage() {
   const { navigate } = useRouter();
-  const [activeEra, setActiveEra] = useState(2);
-
-  const era = eras[activeEra];
 
   return (
     <div>
-      {/* Hero */}
-      <section className="relative min-h-[92vh] flex items-end overflow-hidden noise-overlay">
+      {/* Hero — original Bowie-inspired artwork, no stock crowd */}
+      <section className="relative min-h-[86vh] lg:min-h-[88vh] flex items-center overflow-hidden noise-overlay">
+        <div aria-hidden className="absolute inset-0 lg:left-[38%]">
+          <HeroArtwork />
+        </div>
         <div
           aria-hidden
-          className="absolute inset-0 bg-cover bg-center anim-slow-zoom"
-          style={{
-            backgroundImage:
-              "url('https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=1920')",
-          }}
+          className="absolute inset-0 lg:bg-gradient-to-r lg:from-[#0b0a08] lg:via-[#0b0a08]/85 lg:to-transparent"
         />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0b0a08]/60 via-[#0b0a08]/70 to-[#0b0a08]" />
         <div
           aria-hidden
-          className="absolute inset-0"
-          style={{ background: 'radial-gradient(ellipse 60% 50% at 50% 100%, rgba(212,175,106,0.12), transparent 70%)' }}
+          className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b0a08] to-transparent"
         />
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 pb-20 w-full">
-          <div className="max-w-3xl">
-            <p className="kicker mb-6 anim-fade-up flex items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
-              The Bowie Archive · Est. 1947
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 py-24 w-full">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-amber-500 mb-6 anim-fade-up">
+              David Bowie <span className="text-stone-500 mx-1">|</span> 1947–2016
             </p>
-            <h1 className="display-title text-5xl sm:text-7xl lg:text-8xl leading-[1.02] text-stone-100 anim-fade-up" style={{ animationDelay: '100ms' }}>
+            <h1
+              className="display-title text-5xl sm:text-6xl lg:text-7xl leading-[1.02] text-stone-100 anim-fade-up"
+              style={{ animationDelay: '100ms' }}
+            >
               Sound <span className="text-amber-500 italic">&amp;</span> Vision
             </h1>
-            <p className="mt-6 text-lg sm:text-xl text-stone-300 leading-relaxed max-w-xl anim-fade-up" style={{ animationDelay: '200ms' }}>
-              An interactive museum devoted to the art of David Bowie — the personas, the records,
-              the films, and the fifty-year habit of becoming someone new.
+            <p
+              className="mt-5 text-base sm:text-lg text-stone-300 leading-relaxed anim-fade-up"
+              style={{ animationDelay: '200ms' }}
+            >
+              An interactive museum devoted to the art of constant reinvention — the personas,
+              the records, the films, and fifty years of becoming someone new.
             </p>
-            <div className="mt-10 flex flex-wrap gap-4 anim-fade-up" style={{ animationDelay: '300ms' }}>
+            <div
+              className="mt-8 flex flex-wrap gap-4 anim-fade-up"
+              style={{ animationDelay: '300ms' }}
+            >
               <button
                 onClick={() => navigate('/timeline')}
                 className="group inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-medium text-[#1a1206] transition-all hover:bg-amber-400 hover:gap-3"
@@ -71,114 +161,71 @@ export function HomePage() {
               </button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 border border-white/10 anim-fade-up" style={{ animationDelay: '400ms' }}>
-            {stats.map((s) => (
-              <div key={s.label} className="bg-[#0b0a08]/80 backdrop-blur px-5 py-5">
-                <p className="font-display text-3xl text-amber-500">{s.value}</p>
-                <p className="mt-1 text-xs text-stone-400 tracking-wide">{s.label}</p>
+      {/* Statistics strip — verified, conservative figures */}
+      <section className="relative border-y border-white/10 bg-[#0e0c09]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
+            {[
+              { value: '26', label: 'Studio albums, 1967–2016', note: 'Counting ★ as the final statement' },
+              { value: '9', label: 'Distinct eras & personas', note: 'From Davy Jones to Blackstar' },
+              { value: '#1', label: 'UK & US chart number ones', note: '"Ashes to Ashes" · "Fame" · "Let\'s Dance"' },
+              { value: '2016', label: 'Inducted into the Rock & Roll Hall of Fame', note: 'The day after his death' },
+            ].map((s) => (
+              <div key={s.label} className="px-5 sm:px-7 py-7">
+                <p className="font-display text-3xl sm:text-4xl text-amber-500">{s.value}</p>
+                <p className="mt-2 text-[13px] text-stone-300 leading-snug">{s.label}</p>
+                <p className="mt-1 text-[11px] text-stone-500">{s.note}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Interactive era selector */}
-      <section className="relative py-24">
-        <div
-          className="absolute inset-0 transition-all duration-1000"
-          style={{ background: era.theme.gradient }}
-        />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <p className="kicker mb-3">Choose a door</p>
-          <h2 className="display-title text-3xl sm:text-5xl text-stone-100 mb-10 text-balance">
-            Nine eras. One man. Pick a year, change the room.
-          </h2>
-
-          <div className="flex flex-wrap gap-2 mb-10">
-            {eras.map((e, i) => (
-              <button
-                key={e.id}
-                onClick={() => setActiveEra(i)}
-                className={`px-4 py-2 rounded-full text-xs font-mono tracking-wider transition-all border ${
-                  i === activeEra
-                    ? 'text-[#0b0a08] font-medium border-transparent'
-                    : 'text-stone-300 border-white/15 hover:border-white/40'
-                }`}
-                style={i === activeEra ? { background: e.theme.accent } : {}}
-              >
-                {e.years}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 items-stretch">
-            <div
-              key={era.id}
-              className="anim-fade-in rounded-2xl overflow-hidden border"
-              style={{ borderColor: era.theme.border }}
-            >
-              <img src={era.imageUrl} alt={era.name} className="h-72 w-full object-cover" loading="lazy" />
+      {/* Chronological era gallery — the signature section */}
+      <section className="relative py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="kicker mb-3">Walk the line</p>
+              <h2 className="display-title text-3xl sm:text-5xl text-stone-100 leading-tight text-balance">
+                Six doors into one career
+              </h2>
             </div>
-            <div key={era.id + '-text'} className="anim-fade-up flex flex-col justify-center">
-              <p className="font-mono text-xs tracking-[0.3em] uppercase" style={{ color: era.theme.accent }}>
-                {era.years}
-              </p>
-              <h3 className="display-title text-3xl sm:text-4xl text-stone-100 mt-3">{era.name}</h3>
-              <p className="mt-2 font-display italic text-lg" style={{ color: era.theme.accent }}>
-                “{era.tagline}”
-              </p>
-              <p className="mt-4 text-stone-400 leading-relaxed">{era.description}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {era.signatureSongs.map((s) => (
-                  <span
-                    key={s}
-                    className="px-3 py-1.5 rounded-full text-xs border"
-                    style={{ borderColor: era.theme.border, color: era.theme.accent }}
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
-              <button
-                onClick={() => navigate('/eras')}
-                className="mt-8 self-start inline-flex items-center gap-2 text-sm text-stone-200 border-b border-amber-500/50 pb-1 hover:gap-3 transition-all"
-              >
-                Explore every persona <ArrowRight className="h-4 w-4 text-amber-500" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured destinations */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-16">
-        <div className="grid md:grid-cols-3 gap-6">
-          {featured.map((f, i) => (
             <button
-              key={f.to}
-              onClick={() => navigate(f.to)}
-              className="group text-left glass-card rounded-2xl p-8 transition-all duration-500 hover:bg-white/[0.07] hover:-translate-y-1"
-              style={{ animationDelay: `${i * 80}ms` }}
+              onClick={() => navigate('/eras')}
+              className="inline-flex items-center gap-2 text-sm text-amber-500 border-b border-amber-500/40 pb-1 hover:gap-3 transition-all"
             >
-              <p className="kicker mb-4">{f.kicker}</p>
-              <h3 className="display-title text-2xl text-stone-100 group-hover:text-amber-400 transition-colors">{f.title}</h3>
-              <p className="mt-3 text-sm text-stone-400 leading-relaxed">{f.desc}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-amber-500 text-sm">
-                Open <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
+              All nine eras in the gallery <ArrowRight className="h-4 w-4" />
             </button>
-          ))}
+          </div>
+
+          {/* Chronological spine */}
+          <div className="relative">
+            <div
+              aria-hidden
+              className="hidden lg:block absolute left-0 right-0 top-[26px] h-px bg-gradient-to-r from-amber-500/60 via-amber-500/25 to-transparent"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 lg:pt-0">
+              {eraShowcase.map((era, i) => (
+                <div key={era.id} className="lg:pt-10">
+                  <EraGalleryCard era={era} index={i} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Quote band */}
-      <section className="relative py-24 overflow-hidden">
+      <section className="relative py-16 border-t border-white/5">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
-          <p className="font-display italic text-2xl sm:text-4xl leading-snug text-stone-200 text-balance anim-fade-in">
+          <p className="font-display italic text-2xl sm:text-3xl leading-snug text-stone-200 text-balance anim-fade-in">
             “I re-invented myself so many times, you’d think I’d have found a licence for it somewhere.”
           </p>
-          <p className="mt-6 kicker">— David Bowie</p>
+          <p className="mt-5 kicker">— David Bowie</p>
         </div>
       </section>
     </div>
