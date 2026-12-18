@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  base: '/bowie-archive/',
+  base: '/bowie-sound-and-vision/',
   plugins: [react()],
   resolve: {
     alias: {
