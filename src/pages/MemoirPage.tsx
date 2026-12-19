@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { memoirs, type MemoirBlock } from '@/data/brothers';
 import { useRouter } from '@/components/Router';
-import { ArrowLeft, Lock, AlertTriangle, Link2 } from 'lucide-react';
+import { ArrowLeft, Lock, Link2 } from 'lucide-react';
 
 function Block({ block }: { block: MemoirBlock }) {
   switch (block.type) {
@@ -30,14 +29,14 @@ function Block({ block }: { block: MemoirBlock }) {
                 className="absolute inset-0 h-full w-full"
               />
             </div>
-            <figcaption className="mt-2 text-xs text-stone-500">Official embed · {m.title}{m.caption ? ` — ${m.caption}` : ''}</figcaption>
+            <figcaption className="mt-2 text-xs text-stone-500">{m.title} · <a href={`https://www.youtube.com/watch?v=${m.youtubeId}`} target="_blank" rel="noopener noreferrer" className="underline">Watch on YouTube</a>{m.caption ? ` — ${m.caption}` : ''}</figcaption>
           </figure>
         );
       }
       return (
         <a
           href={m.href ?? '#'}
-          target="_blank"
+          target={m.href?.startsWith("#/") ? undefined : "_blank"}
           rel="noopener noreferrer"
           className="glass-card rounded-xl px-5 py-4 flex items-center gap-3 hover:bg-white/[0.07] transition-colors"
         >
@@ -54,13 +53,12 @@ function Block({ block }: { block: MemoirBlock }) {
 export function MemoirPage({ memoirId }: { memoirId: string }) {
   const { navigate } = useRouter();
   const memoir = memoirs.find((m) => m.id === memoirId);
-  const [reviewMode, setReviewMode] = useState(false);
 
   if (!memoir) {
     return (
       <div className="pt-32 pb-24 text-center text-stone-500">
         <p>Memoir not found.</p>
-        <button onClick={() => navigate('/')} className="mt-4 text-amber-500 underline underline-offset-4">Return home</button>
+        <button onClick={() => navigate('/journey')} className="mt-4 text-amber-500 underline underline-offset-4">Return to My Bowie Journey</button>
       </div>
     );
   }
@@ -68,8 +66,8 @@ export function MemoirPage({ memoirId }: { memoirId: string }) {
   return (
     <div className="pt-28 sm:pt-32 pb-24">
       <article className="mx-auto max-w-3xl px-5 sm:px-8">
-        <button onClick={() => navigate('/')} className="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-amber-400 transition-colors mb-10">
-          <ArrowLeft className="h-4 w-4" /> Home
+        <button onClick={() => navigate('/journey')} className="inline-flex items-center gap-2 text-sm text-stone-400 hover:text-amber-400 transition-colors mb-10">
+          <ArrowLeft className="h-4 w-4" /> My Bowie Journey
         </button>
 
         <p className="kicker mb-4">{memoir.authorRole}</p>
@@ -81,15 +79,7 @@ export function MemoirPage({ memoirId }: { memoirId: string }) {
           <div className="mt-10 glass-card rounded-2xl p-8 text-center border-amber-500/30">
             <Lock className="h-6 w-6 text-amber-500 mx-auto mb-4" strokeWidth={1.5} />
             <p className="text-stone-300 italic leading-relaxed">{memoir.unpublishedNote}</p>
-            {memoir.blocks.length > 0 && (
-              <button
-                onClick={() => setReviewMode(!reviewMode)}
-                className="mt-6 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-500 border border-amber-500/30 rounded-full px-5 py-2.5 hover:bg-amber-500/10 transition-colors"
-              >
-                <AlertTriangle className="h-3.5 w-3.5" />
-                {reviewMode ? 'Hide draft (review mode)' : 'Review draft privately'}
-              </button>
-            )}
+
           </div>
         )}
 
@@ -101,22 +91,11 @@ export function MemoirPage({ memoirId }: { memoirId: string }) {
           </div>
         )}
 
-        {memoir.blocks.some((b) => b.type === 'flag') && reviewMode && (
-          <div className="mt-12 rounded-2xl border border-red-500/30 bg-red-500/[0.06] p-6 space-y-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-red-400 flex items-center gap-2">
-              <AlertTriangle className="h-3.5 w-3.5" /> Editorial review queue
-            </p>
-            {memoir.blocks
-              .filter((b) => b.type === 'flag')
-              .map((b, i) => (
-                <p key={i} className="text-sm text-red-200/80 leading-relaxed">{b.text}</p>
-              ))}
-          </div>
-        )}
+
 
         <div className="mt-16 pt-8 border-t border-white/10">
           <p className="text-xs text-stone-600 leading-relaxed">
-            From the personal archive. Articles may be editorially consolidated from the authors’ manuscripts; multimedia uses external embeds. Publication of personal
+            From the personal archive. Public editions may be lightly edited for spelling, dates and privacy. Personal interpretations are not claims of documented artistic intent. Publication of personal
             material requires the author’s confirmed permission.
           </p>
         </div>
