@@ -4,6 +4,7 @@ import { useRouter } from './Router';
 
 const links: { to: string; label: string }[] = [
   { to: '/', label: 'Home' },
+  { to: '/life', label: 'My Life' },
   { to: '/timeline', label: 'Timeline' },
   { to: '/eras', label: 'Personas' },
   { to: '/discography', label: 'Discography' },

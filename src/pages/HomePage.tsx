@@ -188,6 +188,37 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* My Life with David Bowie — the personal narrative, front and centre */}
+      <section className="relative py-16 border-t border-white/5">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <button
+            onClick={() => navigate('/life')}
+            className="group relative block w-full text-left rounded-3xl overflow-hidden border border-amber-500/25 bg-gradient-to-br from-[#1a130a] via-[#12100b] to-[#0b0a08] p-8 sm:p-12 transition-all hover:border-amber-500/50"
+          >
+            <div
+              aria-hidden
+              className="absolute -right-16 -top-16 w-72 h-72 rounded-full opacity-20 blur-3xl"
+              style={{ background: 'radial-gradient(circle, #d4af6a, transparent 70%)' }}
+            />
+            <div className="relative">
+              <p className="kicker mb-3">The personal archive · 1985 – ongoing</p>
+              <h2 className="display-title text-3xl sm:text-5xl text-stone-100 leading-tight">
+                My Life with David Bowie
+              </h2>
+              <p className="mt-4 max-w-2xl text-stone-400 leading-relaxed">
+                A year-by-year autobiography running alongside the historical record: every year from
+                1985 to today has its own page, pairing the author’s memories with the albums,
+                tours, interviews and events that shaped them.
+              </p>
+              <span className="mt-6 inline-flex items-center gap-2 text-sm text-amber-500">
+                Open the year-by-year index
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </button>
+        </div>
+      </section>
+
       {/* Chronological era gallery — the signature section */}
       <section className="relative py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
