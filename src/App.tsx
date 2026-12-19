@@ -16,7 +16,7 @@ import { YearPage } from '@/pages/YearPage';
 import { LifeIndexPage } from '@/pages/LifeIndexPage';
 import { MemoirPage } from '@/pages/MemoirPage';
 import { LedgerPage } from '@/pages/LedgerPage';
-import { ExhibitionsPage } from '@/pages/ExhibitionsPage';
+import { ExhibitionsPage, JourneyPage } from '@/pages/ExhibitionsPage';
 import { memoirs } from '@/data/brothers';
 
 function Routes() {
@@ -59,6 +59,8 @@ function Routes() {
       return <LifeIndexPage />;
     case '/ledger':
       return <LedgerPage />;
+    case '/journey':
+      return <JourneyPage />;
     case '/exhibitions':
       return <ExhibitionsPage />;
     default:

@@ -11,6 +11,7 @@ const links: { to: string; label: string }[] = [
   { to: '/tours', label: 'Tours' },
   { to: '/films', label: 'Films' },
   { to: '/journey', label: 'My Journey' },
+  { to: '/exhibitions', label: 'Exhibitions' },
   { to: '/interviews', label: 'Interviews' },
   { to: '/favourites', label: 'Favourites' },
   { to: '/articles', label: 'Articles' },
