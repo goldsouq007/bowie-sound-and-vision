@@ -8,6 +8,8 @@ import { DiscographyPage } from '@/pages/DiscographyPage';
 import { ToursPage } from '@/pages/ToursPage';
 import { FilmsPage } from '@/pages/FilmsPage';
 import { MemoriesPage } from '@/pages/MemoriesPage';
+import { JourneyPage } from '@/pages/JourneyPage';
+import { InterviewsPage } from '@/pages/InterviewsPage';
 import { FavouritesPage } from '@/pages/FavouritesPage';
 import { ArticlesPage } from '@/pages/ArticlesPage';
 import { MediaPage } from '@/pages/MediaPage';
@@ -28,6 +30,10 @@ function Routes() {
       return <FilmsPage />;
     case '/memories':
       return <MemoriesPage />;
+    case '/journey':
+      return <JourneyPage />;
+    case '/interviews':
+      return <InterviewsPage />;
     case '/favourites':
       return <FavouritesPage />;
     case '/articles':

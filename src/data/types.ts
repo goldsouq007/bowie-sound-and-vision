@@ -117,6 +117,23 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface Interview {
+  id: string;
+  year: number;
+  dateLabel: string;
+  title: string;
+  interviewer: string;
+  outlet: string;
+  format: 'tv' | 'radio' | 'print' | 'documentary' | 'online';
+  location?: string;
+  eraId: string;
+  summary: string;
+  themes: string[];
+  sourceLabel: string;
+  sourceUrl?: string;
+  youtubeId?: string;
+}
+
 export interface MediaItem {
   id: string;
   title: string;

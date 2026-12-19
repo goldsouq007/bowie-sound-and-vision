@@ -2,43 +2,42 @@
 
 ## Product intent & audience
 
-- "Sound & Vision – The Bowie Archive": premium, cinematic interactive David Bowie digital museum covering 1947–2016, now at Version 2.
-- Sections: homepage, career timeline, discography, eras/personas, tour archive, film career, personal memories, favourites, historical articles, official media embeds, interactive quiz.
+- "Sound & Vision – The Bowie Archive": premium, cinematic interactive David Bowie digital museum covering 1947–2016; now at Version 3.
+- Sections: homepage, career timeline, discography, eras/personas, tour archive, film career, My Bowie Journey (personal memories with six expandable chapters), "In Their Words" third-party quotes (footer link), favourites, historical articles, official media embeds, interactive quiz, and the new "Bowie in His Own Words" Interviews archive (1964–2016).
 - Audience: Bowie fans and general visitors; unaffiliated fan tribute with footer disclaimer.
 - Deployed as a static site to GitHub Pages, must run entirely free.
 
 ## Brand personality & voice
 
-- Cinematic, archive-like, premium; a "digital museum" feel rather than a generic music landing page.
-- Encyclopedic but engaging; quiz explanations add storytelling.
+- Cinematic, archive-like, premium "digital museum" feel; encyclopedic but engaging.
+- Strong emphasis on historical accuracy and source attribution; no invented quotations or content.
 
 ## Visual design & UX direction
 
-- Era-themed identity: six named era palettes/motifs — Ziggy Stardust, Aladdin Sane, Thin White Duke, Berlin Years, Let's Dance, Blackstar — used across cards and theming.
-- Homepage hero uses original hand-built animated SVG artwork (stardust halo circle, abstract profile with Ziggy forehead ring, Aladdin Sane lightning bolt gradient, Blackstar, Let's Dance neon arc, Berlin Wall horizon bars) — not stock concert imagery.
-- Homepage has a prominent chronological era gallery: six era cards in distinct colours with ghosted era motifs, connected by a chronological spine line, linking to the eras page. Dense, museum-wall layout; minimal empty space.
-- Hero kicker text: "David Bowie | 1947–2016" (avoid "Est." style wording).
-- Header/nav: 80px tall, 14px medium-weight links, brighter idle (stone-300) with white hover, visible amber active state (amber-300 on amber-500/15); mobile menu 16px medium in stone-200. Prioritise large, high-contrast navigation.
-- Typography system unchanged: Cormorant Garamond / Inter / IBM Plex Mono.
-- Timeline: category filters (Life/Music/Film/Tours/Milestones), clickable year rail, vertical timeline.
-- Discography: modal detail views (tracklists, chart positions, era theming); singles shelf with play buttons.
-- Watch/Listen page: official YouTube embeds only; fully responsive.
+- Era-themed identity: six named era palettes/motifs (Ziggy Stardust, Aladdin Sane, Thin White Duke, Berlin Years, Let's Dance, Blackstar) used across cards and theming; discography grouped chronologically by era with era-coloured headings.
+- Hero: original hand-built animated SVG artwork (stardust halo, abstract profile with Ziggy ring, lightning bolt gradient, five-pointed Blackstar, neon arc, Berlin Wall bars); lighter overlay and larger mobile presence in V3.
+- Header/nav: 80px tall, brighter idle links (stone-300) with white hover, amber active state; responsive tiers — full nav on very wide screens, compact "Menu" dropdown on laptops, full mobile menu on small devices; nav must not wrap.
+- Typography: Cormorant Garamond / Inter / IBM Plex Mono.
+- Dense, museum-wall layouts; minimal empty space; tight homepage spacing.
+- Discography: modal detail views (release date, collaborators, historical significance, sourced chart positions); singles shelf with play buttons.
+- Interviews page: chronological year grouping with empty years left visibly empty; filters by year, decade, era, format and subject.
 
 ## Decisions, constraints & rationale
 
-- Stack: React + TypeScript + Vite (per `.bolt/prompt`: Tailwind, lucide-react, `@/` alias only).
-- All content in structured data files under `src/data/` (one file per topic), including a new era showcase themes file for V2 homepage gallery.
-- Custom lightweight hash-based router (no router dependency).
-- Static-only architecture: no database, paid services, API keys, or unnecessary dependencies.
-- Legal/media policy: only legally permitted images; music/video exclusively via official YouTube embeds; V2 hero replaced stock concert crowd with original SVG artwork.
-- Statistics must be defensible: unverifiable figures (e.g. record sales) replaced with verifiable ones (26 studio albums, 9 eras/personas, UK/US number ones, 2016 Rock & Roll Hall of Fame induction), each with a clarifying note line.
-- Prefer targeted incremental improvements over rebuilds to conserve tokens; preserve all existing pages/content and GitHub Pages deployment config.
-- Repository `goldsouq007/bowie-sound-and-vision`; Vite base path set to `/bowie-sound-and-vision/`; deploy workflow reads repo name dynamically — only the Vite base path needs updating on renames. GitHub Pages deploy via GitHub Actions (`dist/` output).
-- Note: GitHub sync happens through Bolt's own project syncing, not manual git commands from the workspace.
+- Stack: React + TypeScript + Vite (Tailwind, lucide-react, `@/` alias only, per `.bolt/prompt`).
+- All content in modular structured data files under `src/data/` (one file per topic), including interviews data built for progressive expansion.
+- Custom lightweight hash-based router; static-only architecture: no database, paid services, API keys, or unnecessary dependencies.
+- Legal/media policy: only legally permitted images; music/video via official YouTube embeds only; no reproduction of copyrighted interview transcripts or invented quotations.
+- Facts must be verifiable and sourced: Hall of Fame induction is **1996**; Blackstar symbol has **five points**; album release dates verified (e.g. Hunky Dory 17 Dec 1971, Toy 26 Nov 2021 box set / 7 Jan 2022 standalone, UK #5); chart positions cite Official Charts Company / Billboard with a sources note on the discography page.
+- Album types distinguished: studio / live / compilation / "Band album" (Tin Machine) with its own filter; studio counts exclude band releases.
+- Prefer targeted incremental improvements over rebuilds to conserve tokens; preserve all existing pages, content, and deployment config.
+- Repository `goldsouq007/bowie-sound-and-vision`; Vite base path `/bowie-sound-and-vision/`; GitHub Pages deploy via GitHub Actions with dynamic repo name — only the Vite base path needs updating on renames. Sync happens via Bolt's project syncing, not manual git commands.
+- Interview archive entries limited to reliably documented items; 2016 contains only posthumous statements (Bowie gave no interviews that year).
 
 ## Open questions & assumptions
 
-- Rights-cleared Bowie-era imagery still awaited; original SVG artwork currently serves as the licensed-safe visual composition.
+- Rights-cleared Bowie-era imagery still awaited; original SVG artwork serves as the licensed-safe visual composition.
+- Interview archive is a starter selection (13 entries); radio-era coverage is thin and the 1964 entry is archival-listing based — user may want to add or trim entries as it grows.
 - Quiz has 15 questions; discography ~30 albums — may need user review for completeness/accuracy.
-- Assumes user has enabled GitHub Actions Pages on the repo; deployment of V2 not yet visually verified.
-- Era palettes/motifs defined for six showcase eras; extending theming to all 9 eras/personas pages not yet confirmed.
+- Assumes user has enabled GitHub Actions Pages; V3 deployment not yet visually verified.
+- Era palettes defined for six showcase eras; extending theming to all 9 eras/personas pages not yet confirmed.
