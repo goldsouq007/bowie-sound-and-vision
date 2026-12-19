@@ -12,7 +12,7 @@ export const media: MediaItem[] = [
   { id: 'lets-dance', title: 'Let’s Dance', sub: 'The Official Video', youtubeId: 'B2HW8R8m68s', kind: 'video', year: 1983 },
   { id: 'modern-love', title: 'Modern Love', sub: 'The Serious Moonlight era', youtubeId: 'Xf7rH5Yk5u0', kind: 'song', year: 1983 },
   { id: 'absolute-beginners', title: 'Absolute Beginners', sub: 'From the film, 1986', youtubeId: '866irDd28Ec', kind: 'song', year: 1986 },
-  { id: 'where-are-we-now', title: 'Where Are We Now?', sub: 'The comeback single, 2013', youtubeId: 'gzYmIw_uMKQ', kind: 'video', year: 2013 },
+  { id: 'where-are-we-now', title: 'Where Are We Now?', sub: 'The comeback single, 2013', youtubeId: 'QWtsV50_-p4', kind: 'video', year: 2013 },
   { id: 'blackstar', title: 'Blackstar', sub: 'The Official Video, 2015', youtubeId: 'kszLwBaC4Sw', kind: 'video', year: 2015 },
-  { id: 'lazarus', title: 'Lazarus', sub: 'The Official Video, 2015', youtubeId: 'y-JqH1R_YzM', kind: 'video', year: 2015 },
+  { id: 'lazarus', title: 'Lazarus', sub: 'The Official Video, 2016', youtubeId: 'y-JqH1M4Ya8', kind: 'video', year: 2016 },
 ];
