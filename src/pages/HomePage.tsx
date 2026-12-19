@@ -200,13 +200,13 @@ export function HomePage() {
               style={{ background: 'radial-gradient(circle, #d4af6a, transparent 70%)' }}
             />
             <div className="relative">
-              <p className="kicker mb-3">The personal archive · 1985 – ongoing</p>
+              <p className="kicker mb-3">The personal archive · 1981 – ongoing</p>
               <h2 className="display-title text-3xl sm:text-5xl text-stone-100 leading-tight">
                 My Life with David Bowie
               </h2>
               <p className="mt-4 max-w-2xl text-stone-400 leading-relaxed">
                 A year-by-year autobiography running alongside the historical record: every year from
-                1985 to today has its own page, pairing the author’s memories with the albums,
+                1981 to today has its own page, pairing the author’s memories with the albums,
                 tours, interviews and events that shaped them.
               </p>
               <span className="mt-6 inline-flex items-center gap-2 text-sm text-amber-500">
