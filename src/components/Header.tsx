@@ -47,12 +47,12 @@ export function Header() {
         <div className="flex h-20 items-center justify-between">
           <button onClick={() => go('/')} className="flex items-center gap-3 group">
             <Disc3 className="h-7 w-7 text-amber-400 transition-transform duration-700 group-hover:rotate-180" strokeWidth={1.5} />
-            <span className="font-display text-xl tracking-[0.18em] uppercase text-white">
+            <span className="font-display whitespace-nowrap text-xl tracking-[0.18em] uppercase text-white">
               Sound <span className="text-amber-400">&amp;</span> Vision
             </span>
           </button>
 
-          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1">
+          <nav className="hidden 2xl:flex items-center gap-0.5">
             {links.map((l) => (
               <button
                 key={l.to}
@@ -69,7 +69,7 @@ export function Header() {
           </nav>
 
           <button
-            className="hidden xl:hidden lg:flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:text-white rounded-full hover:bg-white/10"
+            className="hidden lg:flex 2xl:hidden items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:text-white rounded-full hover:bg-white/10"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -79,7 +79,7 @@ export function Header() {
           </button>
 
           <button
-            className="xl:hidden p-2.5 text-white"
+            className="lg:hidden p-2.5 text-white"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
             aria-expanded={open}
@@ -90,7 +90,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="lg:hidden xl:hidden border-t border-white/10 bg-[#0b0a08]/97 backdrop-blur-xl px-5 pb-6 pt-2 anim-fade-in">
+        <nav className="2xl:hidden max-h-[75vh] overflow-y-auto border-t border-white/10 bg-[#0b0a08]/97 backdrop-blur-xl px-5 pb-6 pt-2 anim-fade-in">
           {links.map((l) => (
             <button
               key={l.to}
