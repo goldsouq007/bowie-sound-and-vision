@@ -93,17 +93,16 @@ export function HeroArtwork() {
         <rect x="700" y="630" width="200" height="5" fill="#9fb3a8" opacity="0.16" />
       </g>
 
-      {/* Blackstar — the six-pointed star, upper left */}
+      {/* Blackstar — the five-pointed star, upper left */}
       <g transform="translate(130 480)" opacity="0.8">
-        {[0, 60, 120].map((rot) => (
-          <path
-            key={rot}
-            d="M0 -46 L 8 -8 L 0 0 L -8 -8 Z"
-            fill="#d4af6a"
-            transform={`rotate(${rot})`}
-          />
-        ))}
-        <circle cx="0" cy="0" r="5" fill="none" stroke="#d4af6a" strokeWidth="1.5" />
+        <path
+          d="M0 -46 L 13.4 -14.2 L 43.7 -14.2 L 15.2 5.4 L 26.3 37.2 L 0 17.6 L -26.3 37.2 L -15.2 5.4 L -43.7 -14.2 L -13.4 -14.2 Z"
+          fill="none"
+          stroke="#d4af6a"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <circle cx="0" cy="0" r="4.5" fill="none" stroke="#d4af6a" strokeWidth="1.5" />
       </g>
 
       {/* Lets Dance neon arc, lower left */}

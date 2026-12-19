@@ -13,7 +13,7 @@ export const eras: Era[] = [
     imageQuery: 'vintage 1960s london street music',
     imageUrl:
       'https://images.pexels.com/photos/1112874/pexels-photo-1112874.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    albumHighlights: ['The Album (deluxe issues)'],
+    albumHighlights: ['David Bowie (1967)'],
     signatureSongs: ['Liza Jane', 'I Never Knew'],
     theme: {
       bg: '#14100c',
@@ -35,11 +35,11 @@ export const eras: Era[] = [
     endYear: 1971,
     tagline: 'A flower in a tin can, flung to the charts',
     description:
-      'From hippie concept album curiosities to the accidental rocket of "Space Oddity", Bowie writes songs about outsiders, Buddhism, and silver birds. Anthony Newley breathes in; the Bunnymen breathe out.',
+      'From hippie concept album curiosities to the accidental rocket of "Space Oddity", Bowie writes songs about outsiders, Buddhism, and silver birds.',
     imageQuery: 'vintage rocket space retro poster',
     imageUrl:
       'https://images.pexels.com/photos/796206/pexels-photo-796206.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    albumHighlights: ['David Bowie (Space Oddity)', 'The Man Who Sold the World', 'Hunky Dory'],
+    albumHighlights: ['Space Oddity (1969)', 'The Man Who Sold the World', 'Hunky Dory'],
     signatureSongs: ['Space Oddity', 'Changes', 'Life on Mars?'],
     theme: {
       bg: '#101018',
@@ -62,7 +62,7 @@ export const eras: Era[] = [
     endYear: 1973,
     tagline: 'The leper messiah with the perfect hair',
     description:
-      'Two years of stardust: red mullet, gold circle across the forehead, and a band called the Spiders from Mars. Bowie writes the future in Woolworth’s makeup and then retires it live at the Hammersmith Odeon before an aghast audience.',
+      'Two years of stardust: red mullet, gold circle across the forehead, and a band called the Spiders from Mars. Bowie retires Ziggy live at the Hammersmith Odeon in July 1973, before an aghast audience.',
     imageQuery: 'glam rock stage red lights concert',
     imageUrl:
       'https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=1600',
@@ -89,7 +89,7 @@ export const eras: Era[] = [
     endYear: 1976,
     tagline: 'Oxford bags, bobby socks, and borrowed soul',
     description:
-      'Bowie falls for Philly soul and Falls Road dressing rooms, channelling it through the ice-cool Duke — a persona he later confessed was his most dangerous. Young Americans goes to number one in America; Station to Station burns through Berlin in ten days.',
+      'Bowie falls for Philadelphia soul and channels it through the ice-cool Duke — a persona he later confessed was his most dangerous. Young Americans goes to number one in America; Station to Station is recorded in Los Angeles in late 1975.',
     imageQuery: 'soul music stage warm lights singer silhouette',
     imageUrl:
       'https://images.pexels.com/photos/1105666/pexels-photo-1105666.jpeg?auto=compress&cs=tinysrgb&w=1600',
@@ -115,7 +115,7 @@ export const eras: Era[] = [
     endYear: 1979,
     tagline: 'Three albums on the fault line of a divided city',
     description:
-      'With Brian Eno at his shoulder and a car dealer’s apprenticeship in calm, Bowie rebuilds himself in Schöneberg and Hansa-by-the-Wall. Low, “Heroes” and Lodger trade hooks for textures and invent the next twenty years of music.',
+      'With Brian Eno at his shoulder, Bowie rebuilds himself in Schöneberg and at Hansa-by-the-Wall. Low, "Heroes" and Lodger trade hooks for textures and quietly invent the next twenty years of music.',
     imageQuery: 'berlin wall concrete grey urban fog',
     imageUrl:
       'https://images.pexels.com/photos/2422461/pexels-photo-2422461.jpeg?auto=compress&cs=tinysrgb&w=1600',
@@ -142,7 +142,7 @@ export const eras: Era[] = [
     endYear: 1987,
     tagline: 'Cabaret, cathedrals, and MTV',
     description:
-      'Scary Monsters grounds the ghosts of Berlin, then Bowie detonates pop: "Under Pressure", "Let’s Dance" at 40 million records, Nile Rodgers at the desk, and stadium tours that eat the eighties whole.',
+      'Scary Monsters grounds the ghosts of Berlin, then Bowie detonates pop: "Under Pressure", Let’s Dance — the best-selling album of his career — Nile Rodgers at the desk, and stadium tours that eat the eighties whole.',
     imageQuery: '1980s neon concert crowd lights',
     imageUrl:
       'https://images.pexels.com/photos/1105766/pexels-photo-1105766.jpeg?auto=compress&cs=tinysrgb&w=1600',
@@ -168,7 +168,7 @@ export const eras: Era[] = [
     endYear: 1999,
     tagline: 'Tin Machine, techno, and the long journey home',
     description:
-      'Bowie shreds the superstar template with Tin Machine, then rebuilds as a twenty-first-century artist: drum & bass, jungle, Bucks Fizz covers under dark synth waves, and Earthling in an Union Jack coat.',
+      'Bowie shreds the superstar template with Tin Machine, then rebuilds as a twenty-first-century artist: drum & bass, saxophones under dark synth waves, and Earthling in a Union Jack coat.',
     imageQuery: 'industrial electronic music dark texture',
     imageUrl:
       'https://images.pexels.com/photos/2111015/pexels-photo-2111015.jpeg?auto=compress&cs=tinysrgb&w=1600',

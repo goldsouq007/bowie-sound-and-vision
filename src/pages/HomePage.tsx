@@ -45,10 +45,14 @@ function EraMotif({ motif, color }: { motif: EraShowcase['motif']; color: string
     case 'star':
       return (
         <svg viewBox="0 0 48 48" className="h-8 w-8">
-          {[0, 60, 120].map((r) => (
-            <path key={r} d="M24 8 L27 22 L24 24 L21 22 Z" fill={color} transform={`rotate(${r} 24 24)`} />
-          ))}
-          <circle cx="24" cy="24" r="2.5" fill="none" stroke={color} strokeWidth="1.5" />
+          <path
+            d="M24 6 L28.5 18.5 L41 18.5 L31 26.5 L35 39 L24 31 L13 39 L17 26.5 L7 18.5 L19.5 18.5 Z"
+            fill="none"
+            stroke={color}
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          <circle cx="24" cy="24" r="2" fill={color} />
         </svg>
       );
   }
@@ -110,20 +114,20 @@ export function HomePage() {
   return (
     <div>
       {/* Hero — original Bowie-inspired artwork, no stock crowd */}
-      <section className="relative min-h-[86vh] lg:min-h-[88vh] flex items-center overflow-hidden noise-overlay">
-        <div aria-hidden className="absolute inset-0 lg:left-[38%]">
+      <section className="relative min-h-[80vh] lg:min-h-[84vh] flex items-center overflow-hidden noise-overlay">
+        <div aria-hidden className="absolute inset-0 lg:left-[36%] opacity-90 lg:opacity-100">
           <HeroArtwork />
         </div>
         <div
           aria-hidden
-          className="absolute inset-0 lg:bg-gradient-to-r lg:from-[#0b0a08] lg:via-[#0b0a08]/85 lg:to-transparent"
+          className="absolute inset-0 bg-[#0b0a08]/45 lg:bg-gradient-to-r lg:from-[#0b0a08] lg:via-[#0b0a08]/80 lg:to-transparent"
         />
         <div
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b0a08] to-transparent"
         />
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 py-24 w-full">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 py-20 w-full">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-amber-500 mb-6 anim-fade-up">
               David Bowie <span className="text-stone-500 mx-1">|</span> 1947–2016
@@ -172,7 +176,7 @@ export function HomePage() {
               { value: '26', label: 'Studio albums, 1967–2016', note: 'Counting ★ as the final statement' },
               { value: '9', label: 'Distinct eras & personas', note: 'From Davy Jones to Blackstar' },
               { value: '#1', label: 'UK & US chart number ones', note: '"Ashes to Ashes" · "Fame" · "Let\'s Dance"' },
-              { value: '2016', label: 'Inducted into the Rock & Roll Hall of Fame', note: 'The day after his death' },
+              { value: '1996', label: 'Inducted into the Rock & Roll Hall of Fame', note: 'At the ceremony in New York' },
             ].map((s) => (
               <div key={s.label} className="px-5 sm:px-7 py-7">
                 <p className="font-display text-3xl sm:text-4xl text-amber-500">{s.value}</p>
@@ -220,7 +224,7 @@ export function HomePage() {
       </section>
 
       {/* Quote band */}
-      <section className="relative py-16 border-t border-white/5">
+      <section className="relative py-12 border-t border-white/5">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 text-center">
           <p className="font-display italic text-2xl sm:text-3xl leading-snug text-stone-200 text-balance anim-fade-in">
             “I re-invented myself so many times, you’d think I’d have found a licence for it somewhere.”

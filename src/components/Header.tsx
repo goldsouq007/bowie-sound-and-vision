@@ -9,10 +9,10 @@ const links: { to: string; label: string }[] = [
   { to: '/discography', label: 'Discography' },
   { to: '/tours', label: 'Tours' },
   { to: '/films', label: 'Films' },
-  { to: '/memories', label: 'Memories' },
+  { to: '/journey', label: 'My Journey' },
   { to: '/favourites', label: 'Favourites' },
   { to: '/articles', label: 'Articles' },
-  { to: '/media', label: 'Watch & Listen' },
+  { to: '/media', label: 'Media' },
   { to: '/quiz', label: 'Quiz' },
 ];
 
@@ -49,12 +49,12 @@ export function Header() {
             </span>
           </button>
 
-          <nav className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1">
             {links.map((l) => (
               <button
                 key={l.to}
                 onClick={() => go(l.to)}
-                className={`px-3.5 py-2.5 text-sm font-medium tracking-wide transition-colors rounded-full ${
+                className={`px-3 py-2.5 text-sm font-medium tracking-wide whitespace-nowrap transition-colors rounded-full ${
                   path === l.to
                     ? 'text-amber-300 bg-amber-500/15'
                     : 'text-stone-300 hover:text-white hover:bg-white/10'
@@ -66,9 +66,20 @@ export function Header() {
           </nav>
 
           <button
-            className="lg:hidden p-2.5 text-white"
+            className="hidden xl:hidden lg:flex items-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-stone-300 hover:text-white rounded-full hover:bg-white/10"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            Menu
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+
+          <button
+            className="xl:hidden p-2.5 text-white"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
           >
             {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
           </button>
@@ -76,7 +87,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav className="lg:hidden border-t border-white/10 bg-[#0b0a08]/97 backdrop-blur-xl px-5 pb-6 pt-2 anim-fade-in">
+        <nav className="lg:hidden xl:hidden border-t border-white/10 bg-[#0b0a08]/97 backdrop-blur-xl px-5 pb-6 pt-2 anim-fade-in">
           {links.map((l) => (
             <button
               key={l.to}

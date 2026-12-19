@@ -39,14 +39,18 @@ export interface Album {
   id: string;
   title: string;
   year: number;
+  month?: string;
   type: 'studio' | 'live' | 'compilation' | 'soundtrack';
   label: string;
   eraId: string;
   description: string;
+  collaborators?: string[];
+  significance?: string;
   tracks: string[];
   chartUK?: string;
   chartUS?: string;
   youtubeId?: string;
+  isBand?: boolean;
 }
 
 export interface Single {
