@@ -7,15 +7,17 @@ import { ErasPage } from '@/pages/ErasPage';
 import { DiscographyPage } from '@/pages/DiscographyPage';
 import { ToursPage } from '@/pages/ToursPage';
 import { FilmsPage } from '@/pages/FilmsPage';
-import { MemoriesPage } from '@/pages/MemoriesPage';
-import { JourneyPage } from '@/pages/JourneyPage';
-import { InterviewsPage } from '@/pages/InterviewsPage';
-import { YearPage } from '@/pages/YearPage';
-import { LifeIndexPage } from '@/pages/LifeIndexPage';
 import { FavouritesPage } from '@/pages/FavouritesPage';
 import { ArticlesPage } from '@/pages/ArticlesPage';
 import { MediaPage } from '@/pages/MediaPage';
 import { QuizPage } from '@/pages/QuizPage';
+import { InterviewsPage } from '@/pages/InterviewsPage';
+import { YearPage } from '@/pages/YearPage';
+import { LifeIndexPage } from '@/pages/LifeIndexPage';
+import { MemoirPage } from '@/pages/MemoirPage';
+import { LedgerPage } from '@/pages/LedgerPage';
+import { ExhibitionsPage } from '@/pages/ExhibitionsPage';
+import { memoirs } from '@/data/brothers';
 
 function Routes() {
   const { path } = useRouter();
@@ -23,7 +25,13 @@ function Routes() {
   const lifeMatch = path.match(/^\/life\/(\d{4})$/);
   if (lifeMatch) {
     const year = Number(lifeMatch[1]);
-    if (year >= 1985 && year <= new Date().getFullYear()) return <YearPage key={year} year={year} />;
+    if (year >= 1981 && year <= new Date().getFullYear()) return <YearPage key={year} year={year} />;
+  }
+
+  const memoirMatch = path.match(/^\/bowie-years\/([a-z-]+)$/);
+  if (memoirMatch) {
+    const m = memoirs.find((x) => x.id === memoirMatch[1]);
+    if (m) return <MemoirPage key={m.id} memoirId={m.id} />;
   }
 
   switch (path) {
@@ -37,14 +45,6 @@ function Routes() {
       return <ToursPage />;
     case '/films':
       return <FilmsPage />;
-    case '/memories':
-      return <MemoriesPage />;
-    case '/journey':
-      return <JourneyPage />;
-    case '/interviews':
-      return <InterviewsPage />;
-    case '/life':
-      return <LifeIndexPage />;
     case '/favourites':
       return <FavouritesPage />;
     case '/articles':
@@ -53,6 +53,14 @@ function Routes() {
       return <MediaPage />;
     case '/quiz':
       return <QuizPage />;
+    case '/interviews':
+      return <InterviewsPage />;
+    case '/life':
+      return <LifeIndexPage />;
+    case '/ledger':
+      return <LedgerPage />;
+    case '/exhibitions':
+      return <ExhibitionsPage />;
     default:
       return <HomePage />;
   }

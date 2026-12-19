@@ -1,27 +1,42 @@
 import { useMemo } from 'react';
-import { ExternalLink, Music, Play, Newspaper, Tv, Calendar, ArrowLeft, ArrowRight, Quote, Sparkles, PenLine } from 'lucide-react';
-import { yearNotes, legacyNotes, journeyChapterForYear, lifeYears, LIFE_START_YEAR } from '@/data/yearArchive';
-import { yearFacts, hasFacts } from '@/data/yearFacts';
+import { ExternalLink, Music, Play, Newspaper, Tv, Calendar, ArrowLeft, ArrowRight, Quote, Sparkles, PenLine, Film, Users } from 'lucide-react';
+import { legacyNotes, lifeYears, LIFE_START_YEAR } from '@/data/yearArchive';
+import { yearFacts, hasFacts, screenCredits } from '@/data/yearFacts';
+import { recollections } from '@/data/brothers';
 import { eraForYear, eraById } from '@/data/eras';
 import { useRouter } from '@/components/Router';
 
-const chapterTitles: Record<string, string> = {
-  discovering: 'Discovering Bowie – 1985',
-  concerts: 'The Concert Years',
-  fading: 'The Fading Connection',
-  'plain-sight': 'Hiding in Plain Sight',
-  return: 'The Unexpected Return – 2013',
-  'final-act': 'The Final Act – 2014–2016',
-};
+function RecollectionSlot({ who, label }: { who?: string[]; label: string }) {
+  if (who && who.length > 0) {
+    return (
+      <div className="glass-card rounded-2xl p-6 sm:p-7">
+        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-600 mb-3">{label}</p>
+        <div className="space-y-3">
+          {who.map((p, i) => (
+            <p key={i} className="text-[15px] text-stone-300 leading-[1.8]">{p}</p>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="glass-card rounded-2xl p-6 sm:p-7 border-dashed border-white/15">
+      <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-stone-600 mb-2">{label}</p>
+      <p className="text-sm text-stone-500 italic">
+        Awaiting the author’s recollection — this section displays verified historical information only until the personal text arrives.
+      </p>
+    </div>
+  );
+}
 
 export function YearPage({ year }: { year: number }) {
   const { navigate } = useRouter();
   const facts = useMemo(() => yearFacts(year), [year]);
-  const note = yearNotes[year];
   const legacy = legacyNotes[year];
-  const chapterId = journeyChapterForYear(year);
+  const rec = recollections[year];
   const era = eraForYear(year);
   const isLegacyYear = year > 2016;
+  const screen = screenCredits(year);
 
   const years = lifeYears();
   const idx = years.indexOf(year);
@@ -32,45 +47,29 @@ export function YearPage({ year }: { year: number }) {
 
   return (
     <div className="pb-24">
-      {/* Year hero */}
-      <section
-        className="relative pt-28 sm:pt-32 pb-10 noise-overlay overflow-hidden"
-        style={{ background: era.theme.gradient }}
-      >
+      <section className="relative pt-28 sm:pt-32 pb-10 noise-overlay overflow-hidden" style={{ background: era.theme.gradient }}>
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.35em] mb-4 anim-fade-up" style={{ color: era.theme.accent }}>
-            My Life with David Bowie
+            The Bowie Years · Two Brothers, Two Perspectives
           </p>
-          <h1
-            className="display-title text-6xl sm:text-8xl text-stone-100 leading-none anim-fade-up tabular-nums"
-            style={{ animationDelay: '80ms' }}
-          >
+          <h1 className="display-title text-6xl sm:text-8xl text-stone-100 leading-none anim-fade-up tabular-nums" style={{ animationDelay: '80ms' }}>
             {year}
           </h1>
-          <p className="mt-4 font-display italic text-xl" style={{ color: era.theme.accent, animationDelay: '140ms' }}>
+          <p className="mt-4 font-display italic text-xl" style={{ color: era.theme.accent }}>
             {era.name} · {era.years}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {prevYear && (
-              <button
-                onClick={() => go(prevYear)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm text-stone-200 hover:bg-white/10 transition-colors"
-              >
+              <button onClick={() => go(prevYear)} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm text-stone-200 hover:bg-white/10 transition-colors">
                 <ArrowLeft className="h-4 w-4" /> {prevYear}
               </button>
             )}
             {nextYear && (
-              <button
-                onClick={() => go(nextYear)}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm text-stone-200 hover:bg-white/10 transition-colors"
-              >
+              <button onClick={() => go(nextYear)} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm text-stone-200 hover:bg-white/10 transition-colors">
                 {nextYear} <ArrowRight className="h-4 w-4" />
               </button>
             )}
-            <button
-              onClick={() => navigate('/life')}
-              className="text-xs text-stone-400 hover:text-amber-400 transition-colors underline underline-offset-4"
-            >
+            <button onClick={() => navigate('/life')} className="text-xs text-stone-400 hover:text-amber-400 transition-colors underline underline-offset-4">
               Chronological index
             </button>
           </div>
@@ -78,39 +77,30 @@ export function YearPage({ year }: { year: number }) {
       </section>
 
       <div className="mx-auto max-w-5xl px-5 sm:px-8 mt-12 space-y-14">
-        {/* Personal reflection — placeholder until the author writes it */}
-        <section>
-          <div className="flex items-center gap-3 mb-5">
+        {/* Personal recollections — two tracks plus shared */}
+        <section className="space-y-4">
+          <div className="flex items-center gap-3 mb-2">
             <PenLine className="h-5 w-5 text-amber-500" strokeWidth={1.5} />
-            <h2 className="display-title text-2xl text-stone-100">My reflection</h2>
+            <h2 className="display-title text-2xl text-stone-100">Recollections</h2>
           </div>
-          {note ? (
-            <div className="glass-card rounded-2xl p-8">
-              <h3 className="display-title text-xl text-amber-400 mb-4">{note.title}</h3>
-              <div className="space-y-4">
-                {note.body.map((p, i) => (
-                  <p key={i} className="text-[15px] text-stone-300 leading-[1.8]">{p}</p>
+          <RecollectionSlot who={rec?.elder} label="My recollection" />
+          <RecollectionSlot who={rec?.younger} label="My brother’s recollection" />
+          {(rec?.shared?.length ?? 0) > 0 ? (
+            <div className="rounded-2xl p-6 sm:p-7 border" style={{ borderColor: era.theme.border, background: era.theme.accentSoft }}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] mb-3 flex items-center gap-2" style={{ color: era.theme.accent }}>
+                <Users className="h-3.5 w-3.5" /> Shared experience
+              </p>
+              <div className="space-y-3">
+                {rec!.shared!.map((p, i) => (
+                  <p key={i} className="text-[15px] leading-[1.8]" style={{ color: era.theme.text }}>{p}</p>
                 ))}
               </div>
             </div>
           ) : (
-            <div className="glass-card rounded-2xl p-8 border-dashed border-amber-500/30 text-center">
-              <Quote className="h-6 w-6 text-stone-600 mx-auto mb-4" strokeWidth={1.5} />
-              <p className="text-stone-400 italic">
-                This space awaits {year === LIFE_START_YEAR ? 'the first' : 'that year’s'} personal memory —
-                to be written by the archive’s author.
-              </p>
-              {chapterId && (
-                <p className="mt-3 text-xs text-stone-600">
-                  Related chapter: <span className="text-amber-500">{chapterTitles[chapterId]}</span> on the My Bowie Journey page.
-                </p>
-              )}
+            <div className="rounded-2xl p-6 border border-dashed" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-stone-600 mb-2">Shared experience</p>
+              <p className="text-sm text-stone-500 italic">No shared memory recorded for this year yet.</p>
             </div>
-          )}
-          {chapterId && note && (
-            <p className="mt-3 text-xs text-stone-600">
-              Related chapter: <span className="text-amber-500">{chapterTitles[chapterId]}</span> on the My Bowie Journey page.
-            </p>
           )}
         </section>
 
@@ -140,11 +130,7 @@ export function YearPage({ year }: { year: number }) {
               {facts.events.map((e, i) => {
                 const eEra = e.eraId ? eraById(e.eraId) : undefined;
                 return (
-                  <div
-                    key={i}
-                    className="glass-card rounded-xl p-5"
-                    style={{ borderColor: eEra?.theme.border, background: eEra?.theme.accentSoft }}
-                  >
+                  <div key={i} className="glass-card rounded-xl p-5" style={{ borderColor: eEra?.theme.border, background: eEra?.theme.accentSoft }}>
                     <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500 mb-1.5">{e.date}</p>
                     <h3 className="text-stone-100">{e.title}</h3>
                     <p className="mt-2 text-sm text-stone-400 leading-relaxed">{e.description}</p>
@@ -171,9 +157,7 @@ export function YearPage({ year }: { year: number }) {
                     onClick={() => navigate('/discography')}
                     className="glass-card rounded-2xl p-6 text-left hover:bg-white/[0.07] hover:-translate-y-1 transition-all"
                   >
-                    <p className="font-mono text-[11px] tracking-widest" style={{ color: aEra?.theme.accent }}>
-                      {a.month ?? a.year}
-                    </p>
+                    <p className="font-mono text-[11px] tracking-widest" style={{ color: aEra?.theme.accent }}>{a.month ?? a.year}</p>
                     <h3 className="display-title text-xl text-stone-100 mt-2">{a.title}</h3>
                     <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-stone-500">{a.label}</p>
                     <p className="mt-3 text-sm text-stone-400 leading-relaxed line-clamp-2">{a.description}</p>
@@ -200,11 +184,7 @@ export function YearPage({ year }: { year: number }) {
             </div>
             <div className="flex flex-wrap gap-2">
               {facts.singles.map((s, i) => (
-                <span
-                  key={`${s.title}-${i}`}
-                  className="px-4 py-2 rounded-full text-sm glass-card"
-                  title={s.note}
-                >
+                <span key={`${s.title}-${i}`} className="px-4 py-2 rounded-full text-sm glass-card" title={s.note}>
                   {s.title}
                 </span>
               ))}
@@ -244,14 +224,27 @@ export function YearPage({ year }: { year: number }) {
             </div>
             <div className="space-y-3">
               {facts.tours.map((t) => (
-                <button
-                  key={t.id}
-                  onClick={() => navigate('/tours')}
-                  className="w-full glass-card rounded-xl p-5 text-left hover:bg-white/[0.07] transition-colors"
-                >
+                <button key={t.id} onClick={() => navigate('/tours')} className="w-full glass-card rounded-xl p-5 text-left hover:bg-white/[0.07] transition-colors">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-600">{t.years}</p>
                   <h3 className="display-title text-lg text-stone-100 mt-1">{t.name}</h3>
                   <p className="mt-1.5 text-sm text-stone-400 line-clamp-2">{t.description}</p>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Film & TV */}
+        {screen.length > 0 && (
+          <section>
+            <div className="flex items-center gap-3 mb-5">
+              <Film className="h-5 w-5 text-amber-500" strokeWidth={1.5} />
+              <h2 className="display-title text-2xl text-stone-100">Film &amp; television</h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {screen.map((s, i) => (
+                <button key={i} onClick={() => navigate('/films')} className="px-4 py-2 rounded-full text-sm glass-card hover:bg-white/[0.07] transition-colors">
+                  {s}
                 </button>
               ))}
             </div>
@@ -282,14 +275,8 @@ export function YearPage({ year }: { year: number }) {
             </div>
             <div className="space-y-3">
               {facts.interviews.map((iv) => (
-                <button
-                  key={iv.id}
-                  onClick={() => navigate('/interviews')}
-                  className="w-full glass-card rounded-xl p-5 text-left hover:bg-white/[0.07] transition-colors"
-                >
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">
-                    {iv.outlet} · {iv.format}
-                  </p>
+                <button key={iv.id} onClick={() => navigate('/interviews')} className="w-full glass-card rounded-xl p-5 text-left hover:bg-white/[0.07] transition-colors">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-stone-500">{iv.outlet} · {formatLabel(iv.format)}</p>
                   <h3 className="text-stone-100 mt-1">{iv.title}</h3>
                   <p className="mt-1.5 text-sm text-stone-400 line-clamp-2">{iv.summary}</p>
                   {iv.sourceUrl && (
@@ -303,8 +290,8 @@ export function YearPage({ year }: { year: number }) {
           </section>
         )}
 
-        {/* Nothing-documented years */}
-        {!hasFacts(year) && !note && !legacy && (
+        {/* Quiet years */}
+        {!hasFacts(year) && !legacy && (
           <div className="glass-card rounded-2xl p-10 text-center text-stone-500">
             <p>
               {year} was a quiet year in the documented archive — no albums, singles, tours or
@@ -336,4 +323,9 @@ export function YearPage({ year }: { year: number }) {
       </div>
     </div>
   );
+}
+
+function formatLabel(f: string): string {
+  const map: Record<string, string> = { tv: 'Television', radio: 'Radio', print: 'Print', documentary: 'Documentary', online: 'Online' };
+  return map[f] ?? f;
 }
