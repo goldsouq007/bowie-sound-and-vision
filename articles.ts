@@ -1,0 +1,77 @@
+import type { Article } from './types';
+
+export const articles: Article[] = [
+  {
+    id: 'reinventions',
+    title: 'The Art of Reinvention',
+    date: 'July 1972 – January 2016',
+    readMinutes: 6,
+    category: 'Essay',
+    excerpt: 'How a Brixton choirboy learned to treat his own identity as a portfolio — and why the masks were always more honest than the face.',
+    body: [
+      'The myth says Bowie changed with every album. The truth is subtler: Bowie changed the *frame* around himself, then made music that only made sense inside it. Ziggy was not a costume over a stable personality — it was a way of telling the truth that a shy, stammering Davy Jones could never have managed directly.',
+      'Consider the sequence. In 1971 he writes "Quicksand", a song about his own doubt, and performs it in the third person before he has invented the character who can sing it. A year later, Ziggy exists, and the same vulnerability lands in the American Top 10 wearing orange hair. The persona is not a disguise; it is a delivery mechanism.',
+      'By 1976 the mechanism had become dangerous. The Thin White Duke was invented for a film role and then lived in, and the man inside him drifted into genuinely ugly territory — fascist remarks, cocaine psychosis, a nervous system running on peppers and milk. His escape was not a persona but a place: Berlin, where nobody cared who he was and the Wall stood as a daily reminder of what identity extremism costs.',
+      'The late decades prove the point in reverse. Having spent twenty years teaching audiences that "Bowie" was a role, he spent the next twenty quietly dismantling the theatre — Tin Machine in a Democracy, Earthling in a Union Jack, then nothing at all for a decade. When he returned in 2013, the joke was on the industry: he had simply been at home in New York, being a father, waiting until he had something to say.',
+      'Blackstar closes the loop. Here the persona and the man finally merge: a jazz record by a dying artist who knew exactly what he was doing and refused to make the death about anything except the work. He scheduled it like an exhibition. The reinvention, in the end, was of dying itself — into an art form.',
+    ],
+  },
+  {
+    id: 'berlin-diary',
+    title: 'Three Winters by the Wall',
+    date: 'Autumn 1976 – Spring 1979',
+    readMinutes: 5,
+    category: 'History',
+    excerpt: 'Inside the years Bowie spent in West Berlin — the flat at Hauptstraße 155, the Hansa studio, and the long walk back to health.',
+    body: [
+      'Bowie arrived in West Berlin in 1976 with Iggy Pop, a rented Audi, and a plan to disappear. The city was broke, grey, and surrounded. He later called it "the happiest three years of my life" — a sentence that baffled everyone who had seen the pictures of him in a straw hat by the Wall.',
+      'The flat at Hauptstraße 155 in Schöneberg was below Iggy’s. Both men were trying to stop using drugs; Bowie succeeded by replacing the chemical with the mundane. He learned the U-Bahn map, bought a bicycle, and became a fixture at the outdoor markets — recognised occasionally, bothered almost never.',
+      'Hansa Studios was on Köthener Straße, close enough to the Wall that the microphones picked up the loudspeakers on the other side. The engineers kept the windows closed; Bowie insisted they be opened for "Heroes". The sound of a police siren and a passing train is in the mix on purpose.',
+      'Musically, the Berlin Trilogy came from an argument between tradition and machinery. Eno brought the Oblique Strategies cards and the synthesisers; Visconti brought the discipline; Fripp, Belew and Alomar brought the guitars. Bowie brought the melodies — hidden, he claimed, so well that he sometimes forgot to sing them.',
+      'He left in 1979, moving first to Geneva and then to New York. Berlin never left: the trilogy is still the city’s most-loved pop export, and the Hansa studio now sells "Heroes" wall posters in its lobby.',
+    ],
+  },
+  {
+    id: 'top-of-the-pops-effect',
+    title: 'The Night Britain Got the Arm',
+    date: '6 January 1972',
+    readMinutes: 4,
+    category: 'Music History',
+    excerpt: '"Starman" on Top of the Pops: the ninety seconds that started a thousand bands, remembered by the people who watched it live.',
+    body: [
+      'At 7.30pm on a Thursday in January 1972, British television showed a young man with orange hair, a hand-painted frock and one arm draped languidly over a guitarist, singing a song about a starman waiting in the sky. The switchboard lit up. So did the imaginations of half the people who would form bands for the next decade.',
+      'The performance was not spontaneous. Bowie had studied mime with Lindsay Kemp, and every gesture was choreographed: the point to camera, the elbow hooked on Mick Ronson’s strap, the hand cupped behind the ear. It was theatre performed on a pop programme that had expected a denim band.',
+      'The following week, "Starman" entered the charts. Two months later Ziggy Stardust was a Top 5 album, and Bowie was playing the round of arenas that killed him off eighteen months later at the Hammersmith Odeon.',
+      'Bolan had glam first; Bowie had it second, and bigger, and stranger — and the Top of the Pops performance is where the difference became obvious. As Noel Gallagher put it decades later: "Before that night there were straight people and there were weirdos. After it, everyone wanted to be a weirdo."',
+    ],
+  },
+  {
+    id: 'painting-and-reading',
+    title: 'The Other Archives: Paintings, Notebooks, Bookshelves',
+    date: '1976 – 2016',
+    readMinutes: 5,
+    category: 'Art',
+    excerpt: 'Bowie painted, collected and read voraciously. His archive holds more canvases than albums — and a reading list that doubles as a map of his records.',
+    body: [
+      'Bowie trained as a painter before he trained as a musician, and he never stopped. His "Berlin period" canvases — rough, expressionist portraits made during the trilogy — have been shown in London, Tokyo and New York, and several appear, unusually for a pop star, as album artwork itself.',
+      'His 1998 list of 100 favourite books, published quietly by the David Bowie Archive, runs from A Clockwork Orange and Das Kapital to the poems of T.S. Eliot and the diaries of Vaslav Nijinsky. Fans have spent years charting which album each book became: Lolita for "The Man Who Sold the World", The Tiger Lillies for the Aladdin Sane frame, Norse mythology for half of Outside.',
+      'The reading habit was a songwriting engine. Bowie wrote characters by asking what books they would carry: Ziggy arrives in a world of Burroughs cut-ups, the Duke in a world of Camus, the Berlin Traveller in a world of intercepted radio signals and Ashbery poems.',
+      'The archive keeps the notebooks. They show the same method on every page: headlines torn from newspapers, dialogue overheard on the U-Bahn, and lyric fragments assembled with scissors and glue. Bowie called it "the surrealist collage method". Everyone else calls it the sound of the future being cut and pasted.',
+    ],
+  },
+  {
+    id: 'blackstar-notes',
+    title: 'Reading Blackstar: A Listener’s Guide',
+    date: 'January 2016',
+    readMinutes: 7,
+    category: 'Music Analysis',
+    excerpt: 'Forty-one minutes, seven tracks, one goodbye. What to listen for in the final Bowie album — from the saxophone voices to the Broadway counting.',
+    body: [
+      'The album opens with a dead astronaut and closes with a saxophone backing away from a door. In between: a jazz quartet led by Donny McCaslin, a liturgy of images that Bowie curated like a final exhibition, and some of the most beautiful singing of his career.',
+      '"Blackstar" itself is a ten-minute two-part structure: a chant over a desert-rhythm groove, then a rotating bridge that cycles through what musicians count as 5, 6 and 7 beats — the same trick as "Space Oddity", used this time for a funeral rather than a launch. The lyric refers to a doomed film star, an oil-black star, and a corpse’s soul — the three verses rearranging his own iconography like a tarot spread.',
+      '"Lazarus" is written from inside the bandage. "Look up here, I’m in heaven" arrives three lines in, delivered with such calm that many listeners assumed it was metaphor. It was not. The song borrows its melody from "The Man Who Sold the World" — a deliberate ghost, from the album RCA once told him nobody would understand.',
+      '"Girl Loves Me" is the strangest corner: partly in Nadsat (the invented slang from A Clockwork Orange) and partly in Polari (the British gay slang of the 1950s). Bowie was fluent in both. The question at the centre — "cheeky cheeky, where the f*** is my ya-ya?" — is a dying man’s joke about the body that is failing him.',
+      'The final track, "I Can’t Give Everything Away", quotes its own harmonica from "A New Career in a New Town", the 1977 instrumental about leaving Berlin and starting again. He ends his catalogue where the middle began: on a harmonica, waving goodbye. As endings go, it is the most Bowie thing imaginable — a farewell that is also a footnote pointing at itself.',
+    ],
+  },
+];

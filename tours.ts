@@ -1,0 +1,148 @@
+import type { Tour } from './types';
+
+export const tours: Tour[] = [
+  {
+    id: 'ziggy-tour',
+    name: 'Ziggy Stardust Tour',
+    years: '1972–73',
+    eraId: 'ziggy',
+    legs: 3,
+    shows: 191,
+    regions: ['UK', 'US', 'Japan'],
+    description:
+      'The tour that made him a star: 191 shows in twelve months, with the Spiders from Mars and a wardrobe that rewired what a British pop star could look like. It ended when Bowie killed Ziggy at the Hammersmith Odeon.',
+    setlistHighlights: ['Ziggy Stardust', 'Starman', 'Suffragette City', 'Rock ’n’ Roll Suicide'],
+  },
+  {
+    id: 'diamond-dogs',
+    name: 'Diamond Dogs Tour',
+    years: '1974',
+    eraId: 'soul',
+    legs: 2,
+    shows: 65,
+    regions: ['North America'],
+    description:
+      'Originally a full theatrical spectacle with sets inspired by Orwell and Broadway, the tour was rebuilt halfway through as a lean soul revue. The second leg was filmed by Alan Yentob for the documentary Cracked Actor.',
+    setlistHighlights: ['Diamond Dogs', 'Sweet Thing', 'Rebel Rebel', 'All the Young Dudes'],
+  },
+  {
+    id: 'isolar',
+    name: 'Isolar Tour',
+    years: '1976',
+    eraId: 'soul',
+    legs: 2,
+    shows: 74,
+    regions: ['North America', 'Europe'],
+    description:
+      'The Thin White Duke in black shirt and cigarette, backed by a band including Carlos Alomar and Dennis Davis. The Live Nassau Coliseum ’76 recording became one of the most bootlegged Bowie shows of all.',
+    setlistHighlights: ['Station to Station', 'Golden Years', 'TVC 15', 'Wild Is the Wind'],
+  },
+  {
+    id: 'isolar-2',
+    name: 'Isolar II – The 1978 World Tour',
+    years: '1978',
+    eraId: 'berlin',
+    legs: 4,
+    shows: 76,
+    regions: ['North America', 'Europe', 'Asia', 'Oceania'],
+    description:
+      'The Berlin songs brought to life with Adrian Belew’s experimental guitar and a full stage production. Captured on the Stage album and the film Just a Gigolo premiere-era documents.',
+    setlistHighlights: ['"Heroes"', 'Beauty and the Beast', 'Stage-set "Warszawa"', 'Breaking Glass'],
+  },
+  {
+    id: 'serious-moonlight',
+    name: 'Serious Moonlight Tour',
+    years: '1983',
+    eraId: 'pop-giant',
+    legs: 5,
+    shows: 96,
+    regions: ['Europe', 'North America', 'Asia', 'Oceania'],
+    description:
+      'The stadium era begins: 2.6 million tickets sold across 96 shows, with the white suit and the loudest let’s-dance singalongs the eighties produced. Documented on film by David Mallet in Sydney.',
+    setlistHighlights: ['Let’s Dance', 'Modern Love', 'China Girl', '"Heroes"'],
+  },
+  {
+    id: 'glass-spider',
+    name: 'The Glass Spider Tour',
+    years: '1987',
+    legs: 4,
+    shows: 86,
+    regions: ['North America', 'Europe', 'Asia', 'Oceania'],
+    eraId: 'pop-giant',
+    description:
+      'The most theatrical production of the decade: a 60-foot spider rig, Peter Frampton on guitar, and a three-night stand beside the Reichstag that East Berlin could hear through the Wall.',
+    setlistHighlights: ['Glass Spider', 'Absolute Beginners', 'Time Will Crawl', '"Heroes"'],
+  },
+  {
+    id: 'sound-vision-tour',
+    name: 'Sound + Vision Tour',
+    years: '1990',
+    eraId: 'wild-records',
+    legs: 5,
+    shows: 108,
+    regions: ['North America', 'Europe', 'Asia', 'South America'],
+    description:
+      'A "greatest-hits-and-goodbye" tour in which Bowie deliberately retired his classic songs live, so he could move forward. The setlist was voted by fans before each show.',
+    setlistHighlights: ['Space Oddity', 'Life on Mars?', '"Heroes"', 'Blue Jean'],
+  },
+  {
+    id: 'outside-tour',
+    name: 'Outside Tour',
+    years: '1995–96',
+    eraId: 'wild-records',
+    legs: 5,
+    shows: 123,
+    regions: ['North America', 'Europe'],
+    description:
+      'A co-headline run with Nine Inch Nails that introduced Bowie’s industrial reinvention to an audience of confused teenagers and delighted diehards. Mike Garson returned on piano.',
+    setlistHighlights: ['Hallo Spaceboy', 'The Hearts Filthy Lesson', 'Under Pressure', 'The Motel'],
+  },
+  {
+    id: 'earthling-tour',
+    name: 'Earthling Tour',
+    years: '1997',
+    eraId: 'wild-records',
+    legs: 3,
+    shows: 64,
+    regions: ['Europe', 'North America', 'Asia'],
+    description:
+      'Festivals, drum & bass, and the Union Jack coat: Bowie in his fifties, playing from the front of the stage with Reeves Gabrels and Gail Ann Dorsey.',
+    setlistHighlights: ['Little Wonder', 'I’m Afraid of Americans', 'Scary Monsters', 'Dead Man Walking'],
+  },
+  {
+    id: 'hours-tour',
+    name: 'A Small Tour of Big Rooms',
+    years: '1999–2000',
+    eraId: 'wild-records',
+    legs: 2,
+    shows: 30,
+    regions: ['Europe', 'North America'],
+    description:
+      'A short run of intimate theatres and festival warm-ups for Hours..., including the famous webcast from London and the band that would record most of Toy.',
+    setlistHighlights: ['Thursday’s Child', 'Survive', 'Crushed by the Wheels of Driving'],
+  },
+  {
+    id: 'glastonbury-2000',
+    name: 'Glastonbury 2000 (headline)',
+    years: '2000',
+    eraId: 'late-renaissance',
+    legs: 1,
+    shows: 1,
+    regions: ['UK'],
+    description:
+      'The Sunday headline slot on the Pyramid Stage, later voted by readers of Q magazine as the greatest live performance ever staged at Glastonbury. Gail Ann Dorsey’s "Under Pressure" duet steals the night.',
+    setlistHighlights: ['Life on Mars?', '"Heroes"', 'Under Pressure', 'Let’s Dance'],
+  },
+  {
+    id: 'a-reality',
+    name: 'A Reality Tour',
+    years: '2003–04',
+    eraId: 'late-renaissance',
+    legs: 6,
+    shows: 112,
+    regions: ['Europe', 'North America', 'Oceania', 'Asia'],
+    description:
+      'His last full world tour: a career-spanning setlist and a band at their peak. It ended in Scheveningen in June 2004 when chest pains forced emergency surgery, and Bowie never toured again.',
+    setlistHighlights: ['Rebel Rebel', 'New Killer Star', 'Sister Midnight', 'Bring Me the Disco King'],
+  },
+];
