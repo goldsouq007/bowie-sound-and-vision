@@ -46,7 +46,7 @@ function EraMotif({ motif, color }: { motif: EraShowcase['motif']; color: string
       return (
         <svg viewBox="0 0 48 48" className="h-8 w-8">
           <path
-            d="M24 6 L28.5 18.5 L41 18.5 L31 26.5 L35 39 L24 31 L13 39 L17 26.5 L7 18.5 L19.5 18.5 Z"
+            d="M24 4 L29.9 17.9 L45 19.2 L33.5 29.1 L37 44 L24 36 L11 44 L14.5 29.1 L3 19.2 L18.1 17.9 Z"
             fill="none"
             stroke={color}
             strokeWidth="2"
@@ -142,15 +142,14 @@ export function HomePage() {
               className="mt-5 text-base sm:text-lg text-stone-300 leading-relaxed anim-fade-up"
               style={{ animationDelay: '200ms' }}
             >
-              An interactive museum devoted to the art of constant reinvention — the personas,
-              the records, the films, and fifty years of becoming someone new.
+              Two brothers, two perspectives. A personal museum of Bowie’s music, reinvention and the memories that accompanied four decades of listening.
             </p>
             <div
               className="mt-8 flex flex-wrap gap-4 anim-fade-up"
               style={{ animationDelay: '300ms' }}
             >
               <button
-                onClick={() => navigate('/timeline')}
+                onClick={() => navigate('/journey')}
                 className="group inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-medium text-[#1a1206] transition-all hover:bg-amber-400 hover:gap-3"
               >
                 Enter the archive

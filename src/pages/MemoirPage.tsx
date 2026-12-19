@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { memoirs, type MemoirBlock } from '@/data/brothers';
 import { useRouter } from '@/components/Router';
-import { ArrowLeft, Play, Lock, AlertTriangle, Link2 } from 'lucide-react';
+import { ArrowLeft, Lock, AlertTriangle, Link2 } from 'lucide-react';
 
 function Block({ block }: { block: MemoirBlock }) {
   switch (block.type) {
@@ -65,10 +65,6 @@ export function MemoirPage({ memoirId }: { memoirId: string }) {
     );
   }
 
-  const publishedBlocks = memoir.published
-    ? memoir.blocks
-    : memoir.blocks.filter((b) => b.type !== 'flag' || reviewMode);
-
   return (
     <div className="pt-28 sm:pt-32 pb-24">
       <article className="mx-auto max-w-3xl px-5 sm:px-8">
@@ -120,8 +116,7 @@ export function MemoirPage({ memoirId }: { memoirId: string }) {
 
         <div className="mt-16 pt-8 border-t border-white/10">
           <p className="text-xs text-stone-600 leading-relaxed">
-            From the personal archive. Original writings are preserved verbatim from the authors’
-            manuscripts; multimedia is embedded from official sources only. Publication of personal
+            From the personal archive. Articles may be editorially consolidated from the authors’ manuscripts; multimedia uses external embeds. Publication of personal
             material requires the author’s confirmed permission.
           </p>
         </div>
