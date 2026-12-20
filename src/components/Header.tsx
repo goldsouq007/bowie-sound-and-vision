@@ -4,13 +4,12 @@ import { useRouter } from './Router';
 
 const links: { to: string; label: string }[] = [
   { to: '/', label: 'Home' },
-  { to: '/life', label: 'My Life' },
+  { to: '/journey', label: 'My Story Through Bowie' },
   { to: '/timeline', label: 'Timeline' },
   { to: '/eras', label: 'Personas' },
   { to: '/discography', label: 'Discography' },
   { to: '/tours', label: 'Tours' },
   { to: '/films', label: 'Films' },
-  { to: '/journey', label: 'My Journey' },
   { to: '/exhibitions', label: 'Exhibitions' },
   { to: '/interviews', label: 'Interviews' },
   { to: '/favourites', label: 'Favourites' },
