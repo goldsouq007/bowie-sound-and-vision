@@ -13,7 +13,6 @@ import { MediaPage } from '@/pages/MediaPage';
 import { QuizPage } from '@/pages/QuizPage';
 import { InterviewsPage } from '@/pages/InterviewsPage';
 import { YearPage } from '@/pages/YearPage';
-import { LifeIndexPage } from '@/pages/LifeIndexPage';
 import { MemoirPage } from '@/pages/MemoirPage';
 import { LedgerPage } from '@/pages/LedgerPage';
 import { ExhibitionsPage, JourneyPage } from '@/pages/ExhibitionsPage';
@@ -56,7 +55,7 @@ function Routes() {
     case '/interviews':
       return <InterviewsPage />;
     case '/life':
-      return <LifeIndexPage />;
+      return <JourneyPage />;
     case '/ledger':
       return <LedgerPage />;
     case '/journey':
