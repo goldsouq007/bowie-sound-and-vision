@@ -166,7 +166,9 @@ export const recollections: Record<number, YearRecollection> = {
   },
   "1987": {
     "elder": [
-      "I bought my first Bowie album and began exploring his back catalogue."
+      "I bought my first Bowie album, Never Let Me Down, with money saved from my paper round, and began exploring his back catalogue.",
+      "The reviews were mixed, but I loved the album, particularly Beat of Your Drum.",
+      "Looking back, three songs seem personally prophetic. ’87 and Cry became associated with the loss of my father that year; Glass Spider with the loss of parental protection and security; and Zeros with shattered dreams and uncertainty about the future. I could not have anticipated these meanings when I first listened to the album."
     ]
   },
   "1988": {
