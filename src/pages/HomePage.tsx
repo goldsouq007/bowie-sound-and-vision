@@ -152,7 +152,7 @@ export function HomePage() {
                 onClick={() => navigate('/journey')}
                 className="group inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-medium text-[#1a1206] transition-all hover:bg-amber-400 hover:gap-3"
               >
-                Enter the archive
+                My Story Through Bowie
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
@@ -187,7 +187,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* My Life with David Bowie — the personal narrative, front and centre */}
+      {/* My Story Through Bowie — the personal narrative, front and centre */}
       <section className="relative py-16 border-t border-white/5">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <button
@@ -200,17 +200,15 @@ export function HomePage() {
               style={{ background: 'radial-gradient(circle, #d4af6a, transparent 70%)' }}
             />
             <div className="relative">
-              <p className="kicker mb-3">The personal archive · 1985 – ongoing</p>
+              <p className="kicker mb-3">The private personal archive · 1981–2026</p>
               <h2 className="display-title text-3xl sm:text-5xl text-stone-100 leading-tight">
                 My Life with David Bowie
               </h2>
               <p className="mt-4 max-w-2xl text-stone-400 leading-relaxed">
-                A year-by-year autobiography running alongside the historical record: every year from
-                1985 to today has its own page, pairing the author’s memories with the albums,
-                tours, interviews and events that shaped them.
+                A single chronological memoir, with personal reflections, original writings and the music that accompanied them. Opens the private archive; owner sign-in is required.
               </p>
               <span className="mt-6 inline-flex items-center gap-2 text-sm text-amber-500">
-                Open the year-by-year index
+                Open the personal memoir
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>
             </div>
