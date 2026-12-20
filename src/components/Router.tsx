@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
+export const PERSONAL_STORY_URL = 'https://bowie-v5-private-preview.courteousshell64.chatgpt.site/';
+
 type RouteState = { path: string; navigate: (to: string) => void };
 
 const RouterContext = createContext<RouteState>({ path: '/', navigate: () => {} });
@@ -22,6 +24,10 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const navigate = (to: string) => {
+    if (to === '/life' || to === '/journey') {
+      window.location.assign(PERSONAL_STORY_URL);
+      return;
+    }
     window.location.hash = to;
   };
 
