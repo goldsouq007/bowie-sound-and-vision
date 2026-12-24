@@ -15,7 +15,9 @@ import { InterviewsPage } from '@/pages/InterviewsPage';
 import { YearPage } from '@/pages/YearPage';
 import { MemoirPage } from '@/pages/MemoirPage';
 import { LedgerPage } from '@/pages/LedgerPage';
-import { ExhibitionsPage, JourneyPage } from '@/pages/ExhibitionsPage';
+import { ExhibitionsPage } from '@/pages/ExhibitionsPage';
+import { MyStoryPage } from '@/pages/MyStoryPage';
+import { WritingsPage, WritingPage } from '@/pages/WritingsPage';
 import { memoirs } from '@/data/brothers';
 
 function Routes() {
@@ -32,6 +34,9 @@ function Routes() {
     const m = memoirs.find((x) => x.id === memoirMatch[1]);
     if (m) return <MemoirPage key={m.id} memoirId={m.id} />;
   }
+
+  const writingMatch = path.match(/^\/writings\/([a-z0-9-]+)$/);
+  if (writingMatch) return <WritingPage key={writingMatch[1]} id={writingMatch[1]} />;
 
   switch (path) {
     case '/timeline':
@@ -55,11 +60,13 @@ function Routes() {
     case '/interviews':
       return <InterviewsPage />;
     case '/life':
-      return <JourneyPage />;
+      return <MyStoryPage />;
     case '/ledger':
       return <LedgerPage />;
     case '/journey':
-      return <JourneyPage />;
+      return <MyStoryPage />;
+    case '/writings':
+      return <WritingsPage />;
     case '/exhibitions':
       return <ExhibitionsPage />;
     default:

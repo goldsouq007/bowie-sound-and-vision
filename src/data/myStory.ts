@@ -236,7 +236,7 @@ export function storyPeriodForYear(year: number): StoryPeriod | undefined {
 // Per-year recollections — short verbatim excerpts integrated into
 // the year pages, each pointing back to the full story period.
 // ------------------------------------------------------------
-export const recollections: Record<number, { elder: string[] }> = {
+export const recollections: Record<number, string[]> = {
   1981: ['My interest in Bowie started in the early 80s with “Under Pressure” (1981)…'],
   1982: ['…“Cat People” (1982)…'],
   1983: ['…“Let’s Dance” (1983)…'],

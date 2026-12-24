@@ -2,11 +2,28 @@ import { useMemo } from 'react';
 import { ExternalLink, Music, Play, Newspaper, Tv, Calendar, ArrowLeft, ArrowRight, Quote, Sparkles, PenLine, Film, Users } from 'lucide-react';
 import { legacyNotes, lifeYears, LIFE_START_YEAR } from '@/data/yearArchive';
 import { yearFacts, hasFacts, screenCredits } from '@/data/yearFacts';
-import { recollections } from '@/data/brothers';
+import { recollections as brotherRecollections } from '@/data/brothers';
+import { recollections as storyRecollections, storyPeriodForYear, storyPeriods } from '@/data/myStory';
 import { eraForYear, eraById } from '@/data/eras';
 import { useRouter } from '@/components/Router';
 
-function RecollectionSlot({ who, label }: { who?: string[]; label: string }) {
+function StoryLink({ periodId }: { periodId: string }) {
+  const { navigate } = useRouter();
+  const period = storyPeriods.find((p) => p.id === periodId);
+  if (!period) return null;
+  return (
+    <button
+      onClick={() => navigate('/journey')}
+      className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.2em] text-amber-500 hover:text-amber-400 transition-colors"
+    >
+      From “{period.title}” · read in My Story Through Bowie
+      <ArrowRight className="h-3 w-3" />
+    </button>
+  );
+}
+
+function RecollectionSlot({ who, label, storyPeriodId }: { who?: string[]; label: string; storyPeriodId?: string }) {
+  const { navigate } = useRouter();
   if (who && who.length > 0) {
     return (
       <div className="glass-card rounded-2xl p-6 sm:p-7">
@@ -16,6 +33,9 @@ function RecollectionSlot({ who, label }: { who?: string[]; label: string }) {
             <p key={i} className="text-[15px] text-stone-300 leading-[1.8]">{p}</p>
           ))}
         </div>
+        {storyPeriodId && (
+          <StoryLink periodId={storyPeriodId} />
+        )}
       </div>
     );
   }
@@ -33,7 +53,14 @@ export function YearPage({ year }: { year: number }) {
   const { navigate } = useRouter();
   const facts = useMemo(() => yearFacts(year), [year]);
   const legacy = legacyNotes[year];
-  const rec = recollections[year];
+  const brotherRec = brotherRecollections[year];
+  const storyRec = storyRecollections[year];
+  const rec = {
+    elder: [...(storyRec ?? []), ...(brotherRec?.elder ?? [])],
+    younger: brotherRec?.younger,
+    shared: brotherRec?.shared,
+  };
+  const storyPeriod = storyPeriodForYear(year);
   const era = eraForYear(year);
   const isLegacyYear = year > 2016;
   const screen = screenCredits(year);
@@ -83,7 +110,7 @@ export function YearPage({ year }: { year: number }) {
             <PenLine className="h-5 w-5 text-amber-500" strokeWidth={1.5} />
             <h2 className="display-title text-2xl text-stone-100">Recollections</h2>
           </div>
-          <RecollectionSlot who={rec?.elder} label="My recollection" />
+          <RecollectionSlot who={rec.elder} label="My recollection" storyPeriodId={storyPeriod?.id} />
           <RecollectionSlot who={rec?.younger} label="My brother’s recollection" />
           {(rec?.shared?.length ?? 0) > 0 ? (
             <div className="rounded-2xl p-6 sm:p-7 border" style={{ borderColor: era.theme.border, background: era.theme.accentSoft }}>

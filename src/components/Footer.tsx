@@ -24,8 +24,8 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm">
             {[
               ['Explore', [['/', 'Home'], ['/timeline', 'Timeline'], ['/eras', 'Personas'], ['/discography', 'Discography']]],
-              ['Archive', [['/tours', 'Tours'], ['/films', 'Films'], ['/interviews', 'Interviews'], ['/articles', 'Articles'], ['/memories', 'In Their Words']]],
-              ['Personal', [['/journey', 'My Story Through Bowie'], ['/favourites', 'Favourites'], ['/media', 'Watch & Listen'], ['/quiz', 'Quiz']]],
+              ['Archive', [['/tours', 'Tours'], ['/films', 'Films'], ['/interviews', 'Interviews'], ['/articles', 'Articles'], ['/writings', 'My Writings']]],
+              ['Personal', [['/journey', 'My Story Through Bowie'], ['/writings', 'My Writings'], ['/favourites', 'Favourites'], ['/media', 'Watch & Listen'], ['/quiz', 'Quiz']]],
             ].map(([heading, items]) => (
               <div key={heading as string} className="mb-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-amber-600 mb-3">{heading as string}</p>
