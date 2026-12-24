@@ -256,7 +256,13 @@ export const recollections: Record<number, string[]> = {
   1991: ['Loved… Baby Universal in 1991. Others were in… 1991 TM2.'],
   1992: ['Real Cool World was shite in 1992.'],
   1993: ['Loved Buddha of Suburbia in 1993… BTWN boring in 1993.'],
-  1995: ['Loved Outside in 1995 September — soundtrack to my time in Jersey.'],
+  1994: [
+    'As a long time Bowiephile, I was increasingly bored with Bowie recent output, although I did think that the first Tin Machine album and "The Buddha of Suburbia" were pretty good. However, the recent "Black Tie White Noise" was disappointing…',
+  ],
+  1995: [
+    'Loved Outside in 1995 September — soundtrack to my time in Jersey.',
+    'Interestingly, in 1995, Bowie released the outstanding "Outside" album and then went on tour with NIN, singing an amazing version of "Hurt."',
+  ],
   1996: ['In 1996 saw him on the Outside tour. Last time I saw him live.'],
   1997: [
     'In 1997 released Earthling — my last great Bowie album whilst working at Stoke.',
@@ -267,8 +273,17 @@ export const recollections: Record<number, string[]> = {
   2002: ['…“Heathen” (2002)… passed me by.'],
   2003: ['…“Reality” (2003) passed me by.'],
   2004: ['When the Reality tour abruptly ended after his heart attack in 2004, I was surprised, as he looked so well at the time.'],
-  2005: ['There were occasional signs of life, with live appearances with Arcade Fire…'],
-  2006: ['…the hilarious “Little Fat Man” with Ricky Gervais, the brilliant acting role in The Prestige…'],
+  2005: [
+    'There were occasional signs of life, with live appearances with Arcade Fire…',
+    'September 2005: Bowie joined Arcade Fire on stage at the Fashion Rocks event in New York, performing "Wake Up" and "Five Years" & "Life on Mars?"',
+  ],
+  2006: [
+    '…the hilarious "Little Fat Man" with Ricky Gervais, the brilliant acting role in The Prestige…',
+    'David Bowie\'s performance of "Arnold Layne" with David Gilmour as a tribute to Syd Barrett took place on May 29, 2006, at the Royal Albert Hall in London.',
+  ],
+  2007: [
+    'David Bowie\'s last-ever live performance took place in May 2007 at New York\'s Madison Square Garden, where he sang the tongue-in-cheek tune “Little Fat Man” while introducing comedian Ricky Gervais.',
+  ],
   2008: ['…and a curated collection, iSelect, in 2008.'],
   2012: [
     'Around 2012, I started listening to “Days” from “Reality”. I quite liked it. Around then, with rumours circulating about ill health and him possibly dying, I remember Googling whether he was still alive.',
@@ -288,8 +303,26 @@ export const recollections: Record<number, string[]> = {
     'For the two days after it came out, I listened to the album on repeat. It felt poignant and reflective, and very much like a final statement.',
     'When the news broke on the morning of 11 January, it came as a shock. I woke up to a WhatsApp message from my sister telling me Bowie had died. It felt sudden and brutal.',
   ],
+  2017: [
+    'After his death, as the album was dissected and decoded, I learnt about the lesser known Elvis song “Blackstar”.',
+  ],
+  2019: [
+    'So in January 2019 it would be 6 years until he released Where Are We Now... wow — 6 years gone so fast... So in January 2019, I don’t listen so much... again.',
+    'Interesting 6 year life spans...',
+  ],
+  2020: [
+    'Also surprised that "Everyday is exactly the same" is not included in their 20 greatest songs - it was my theme of the pandemic !!',
+  ],
+  2021: [
+    'Always thought this was one of Bowie’s hidden gems!!',
+  ],
   2022: [
     'Its poignancy has only grown with the passing of the years, as I try to understand where the last ten years have gone.',
+    'Highly recommended to watch Imo (Amazon P), and the issues are increasingly pertinent today.',
+    'I thought it was pretty cool that each episode was named after a Bowie song.',
+  ],
+  2024: [
+    'It\'s pretty remarkable that March 8th marked the 30th anniversary of Nine Inch Nails\' "The Downward Spiral." album.',
   ],
   2026: ['Ten years on, the world feels a little emptier without Bowie.'],
 };

@@ -39,36 +39,76 @@ function MediaChip({ media }: { media: StoryMedia }) {
   );
 }
 
+function WritingMeta({ w, className = '' }: { w: Writing; className?: string }) {
+  return (
+    <p className={`flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-600 ${className}`}>
+      <CalendarDays className="h-3.5 w-3.5" /> {w.originalDate}
+      {w.source && <span className="text-stone-600 normal-case tracking-normal">· {w.source}</span>}
+    </p>
+  );
+}
+
 export function WritingsPage() {
   const { navigate } = useRouter();
+  const [lead, ...rest] = writings;
 
   return (
     <div className="pb-24">
       <PageHero
         kicker="My Writings"
         title="The longer articles"
-        subtitle="Original pieces preserved with their original writing dates, unedited."
+        subtitle="Original pieces preserved with their original writing dates, unedited — memoirs, retrospectives and forum writing."
       />
-      <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-4">
-        {writings.map((w) => (
+
+      {/* Featured lead article */}
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <button
+          onClick={() => navigate(`/writings/${lead.id}`)}
+          className="group relative block w-full text-left rounded-3xl overflow-hidden border border-amber-500/25 bg-gradient-to-br from-[#1a130a] via-[#12100b] to-[#0b0a08] p-8 sm:p-12 transition-all hover:border-amber-500/50"
+        >
+          <div
+            aria-hidden
+            className="absolute -right-16 -top-16 w-72 h-72 rounded-full opacity-20 blur-3xl"
+            style={{ background: 'radial-gradient(circle, #d4af6a, transparent 70%)' }}
+          />
+          <div className="relative max-w-2xl">
+            <WritingMeta w={lead} className="mb-4" />
+            <h2 className="display-title text-3xl sm:text-4xl text-stone-100 leading-tight">{lead.title}</h2>
+            {lead.subtitle && <p className="mt-2 font-display italic text-xl text-amber-400">{lead.subtitle}</p>}
+            <p className="mt-4 text-stone-400 leading-relaxed line-clamp-3">{lead.paragraphs[0]}</p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm text-amber-500">
+              Read the article
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </div>
+        </button>
+      </div>
+
+      {/* Remaining articles — two-column grid */}
+      <div className="mx-auto max-w-5xl px-5 sm:px-8 mt-8 grid sm:grid-cols-2 gap-4">
+        {rest.map((w) => (
           <button
             key={w.id}
             onClick={() => navigate(`/writings/${w.id}`)}
-            className="group w-full glass-card rounded-2xl p-7 text-left hover:bg-white/[0.07] hover:-translate-y-0.5 transition-all"
+            className="group glass-card rounded-2xl p-7 text-left flex flex-col hover:bg-white/[0.07] hover:-translate-y-0.5 transition-all"
           >
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-amber-600">
-              <CalendarDays className="h-3.5 w-3.5" /> {w.originalDate}
-              {w.source && <span className="text-stone-600">· {w.source}</span>}
-            </div>
+            <WritingMeta w={w} />
             <h2 className="display-title text-2xl text-stone-100 mt-2.5">{w.title}</h2>
-            {w.subtitle && <p className="mt-1 font-display italic text-lg text-amber-400">{w.subtitle}</p>}
-            <p className="mt-3 text-sm text-stone-400 leading-relaxed line-clamp-2">{w.paragraphs[0]}</p>
-            <span className="mt-4 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-500">
+            {w.subtitle && <p className="mt-1 font-display italic text-base text-amber-400">{w.subtitle}</p>}
+            <p className="mt-3 text-sm text-stone-400 leading-relaxed line-clamp-3">{w.paragraphs[0]}</p>
+            <span className="mt-auto pt-5 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-500">
               Read the article
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </span>
           </button>
         ))}
+      </div>
+
+      <div className="mx-auto max-w-5xl px-5 sm:px-8 mt-12 pt-8 border-t border-white/10">
+        <p className="text-xs text-stone-600 leading-relaxed">
+          Preserved verbatim from the author’s original forum posts and memoirs, with their original writing dates. Where a passage is under editorial verification, the
+          article page carries the note.
+        </p>
       </div>
     </div>
   );
@@ -100,12 +140,9 @@ export function WritingPage({ id }: { id: string }) {
           <ArrowLeft className="h-4 w-4" /> My Writings
         </button>
 
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-amber-600 flex items-center gap-2">
-          <CalendarDays className="h-3.5 w-3.5" /> Written {writing.originalDate}
-        </p>
+        <WritingMeta w={writing} />
         <h1 className="display-title text-4xl sm:text-5xl text-stone-100 leading-tight text-balance mt-4">{writing.title}</h1>
         {writing.subtitle && <p className="mt-3 font-display italic text-xl text-amber-400">{writing.subtitle}</p>}
-        {writing.source && <p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-stone-600">{writing.source}</p>}
 
         <div className="mt-10 space-y-6">
           {writing.paragraphs.map((p, i) => (

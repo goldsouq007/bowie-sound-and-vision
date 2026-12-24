@@ -15,7 +15,7 @@ import { InterviewsPage } from '@/pages/InterviewsPage';
 import { YearPage } from '@/pages/YearPage';
 import { MemoirPage } from '@/pages/MemoirPage';
 import { LedgerPage } from '@/pages/LedgerPage';
-import { ExhibitionsPage } from '@/pages/ExhibitionsPage';
+import { ExhibitionsPage, ExhibitionViewer } from '@/pages/ExhibitionsPage';
 import { MyStoryPage } from '@/pages/MyStoryPage';
 import { WritingsPage, WritingPage } from '@/pages/WritingsPage';
 import { memoirs } from '@/data/brothers';
@@ -37,6 +37,9 @@ function Routes() {
 
   const writingMatch = path.match(/^\/writings\/([a-z0-9-]+)$/);
   if (writingMatch) return <WritingPage key={writingMatch[1]} id={writingMatch[1]} />;
+
+  const exhibitionMatch = path.match(/^\/exhibitions\/([a-z0-9-]+)$/);
+  if (exhibitionMatch) return <ExhibitionViewer key={exhibitionMatch[1]} id={exhibitionMatch[1]} />;
 
   switch (path) {
     case '/timeline':
